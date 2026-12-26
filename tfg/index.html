@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Espaço Público e Informalidade — TFG · Yasmin Pires Wolff</title>
+<meta name="description" content="Trabalho Final de Graduação em Arquitetura e Urbanismo (UFRJ): um estudo sobre carrinhos de ambulantes no Rio de Janeiro. Orientação: Naylor Vilas Boas.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0B0B0C;--paper:#FDFDFB;--orange:#FF5A1F;--blue:#1B2AA6;--gray:#9C9A94}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{background:var(--ink);color:var(--paper);font-family:'Archivo',sans-serif;display:flex;flex-direction:column;min-height:100vh;overflow:hidden}
+nav{display:flex;justify-content:space-between;align-items:center;padding:.9rem 1.5rem;border-bottom:1px solid #26262a;flex:0 0 auto}
+.brand{font-weight:800;letter-spacing:.04em;font-size:.85rem;text-transform:uppercase;color:var(--paper);text-decoration:none}
+.brand span{color:var(--orange)}
+nav a.back{font-family:'IBM Plex Mono',monospace;font-size:.75rem;text-transform:uppercase;letter-spacing:.08em;color:var(--paper);text-decoration:none;border-bottom:1px solid var(--orange);padding-bottom:2px}
+.title{padding:.9rem 1.5rem .2rem;flex:0 0 auto}
+.title h1{font-weight:800;text-transform:uppercase;font-size:clamp(1.3rem,3.6vw,2.4rem);line-height:.95;letter-spacing:-.01em}
+.title h1 em{font-style:normal;color:var(--orange)}
+.title p{font-family:'IBM Plex Mono',monospace;font-size:.7rem;color:var(--gray);margin-top:.4rem;letter-spacing:.04em}
+.stage{flex:1 1 auto;min-height:0;display:flex;align-items:center;justify-content:center;padding:.8rem 3.5rem;position:relative}
+#book{box-shadow:0 20px 60px rgba(0,0,0,.6)}
+.arrow{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;border:1px solid #3a3a3f;background:transparent;color:var(--paper);font-size:1.2rem;cursor:pointer;z-index:5}
+.arrow:hover{background:var(--orange);border-color:var(--orange)}
+#prev{left:.6rem}#next{right:.6rem}
+.bar{flex:0 0 auto;display:flex;gap:.8rem;align-items:center;justify-content:center;padding:.6rem 1rem 1rem;font-family:'IBM Plex Mono',monospace;font-size:.75rem;flex-wrap:wrap}
+.bar button,.bar a{background:transparent;color:var(--paper);border:1px solid #3a3a3f;padding:.45rem .8rem;font:inherit;text-transform:uppercase;letter-spacing:.06em;cursor:pointer;text-decoration:none}
+.bar button:hover,.bar a:hover{border-color:var(--orange);color:var(--orange)}
+#count{color:var(--gray);min-width:7.5em;text-align:center}
+#loader{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:'IBM Plex Mono',monospace;font-size:.8rem;color:var(--gray);background:var(--ink);z-index:9}
+.hint{color:var(--gray)}
+@media (max-width:640px){.stage{padding:.5rem 1rem}.arrow{display:none}.hint{display:none}}
+</style>
+</head>
+<body>
+<nav>
+  <a class="brand" href="../">Yasmin Pires Wolff <span>●</span></a>
+  <a class="back" href="../">← Portfólio</a>
+</nav>
+<div class="title">
+  <h1>Espaço público <em>e informalidade</em></h1>
+  <p>TRABALHO FINAL DE GRADUAÇÃO · UM ESTUDO SOBRE CARRINHOS DE AMBULANTES · ORIENTAÇÃO: NAYLOR VILAS BOAS</p>
+</div>
+<div class="stage">
+  <div id="loader">Carregando o livro…</div>
+  <button class="arrow" id="prev" aria-label="Página anterior">←</button>
+  <div id="book"></div>
+  <button class="arrow" id="next" aria-label="Próxima página">→</button>
+</div>
+<div class="bar">
+  <button id="first">Capa</button>
+  <span id="count">1 / 100</span>
+  <button id="full">Tela cheia</button>
+  <a href="TFG-Yasmin-Pires-Wolff.pdf" download>Baixar PDF</a>
+  <span class="hint">Use as setas do teclado ou arraste a página</span>
+</div>
+<script src="page-flip.browser.js"></script>
+<script>
+(function(){
+  var N=100, imgs=[];
+  for(var i=0;i<N;i++) imgs.push('pages/'+String(i).padStart(3,'0')+'.jpg');
+  var stage=document.querySelector('.stage');
+  var ratio=1298/918;
+  function bookSize(){
+    var cs=getComputedStyle(stage);
+    var w=stage.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight)-4;
+    var h=stage.clientHeight-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom)-4;
+    var portrait=window.innerWidth<=640;
+    var pw=portrait?w:w/2;
+    var ph=pw/ratio;
+    if(ph>h){ph=h;pw=ph*ratio}
+    return {w:Math.floor(pw),h:Math.floor(ph)};
+  }
+  var s=bookSize();
+  var el=document.getElementById('book');
+  el.style.width=(window.innerWidth<=640?s.w:s.w*2)+'px';el.style.height=s.h+'px';
+  var pf=new St.PageFlip(el,{
+    width:s.w,height:s.h,size:'fixed',
+    minWidth:200,maxWidth:1400,minHeight:140,maxHeight:1000,
+    showCover:true,drawShadow:true,maxShadowOpacity:.45,
+    flippingTime:700,usePortrait:true,mobileScrollSupport:false,
+    autoSize:false,startPage:0,clickEventForward:false
+  });
+  pf.loadFromImages(imgs);
+  var count=document.getElementById('count');
+  function upd(){var p=pf.getCurrentPageIndex();count.textContent=(p+1)+' / '+N}
+  pf.on('flip',upd);
+  pf.on('init',function(){document.getElementById('loader').style.display='none';upd()});
+  setTimeout(function(){document.getElementById('loader').style.display='none'},4000);
+  document.getElementById('prev').onclick=function(){pf.flipPrev()};
+  document.getElementById('next').onclick=function(){pf.flipNext()};
+  document.getElementById('first').onclick=function(){pf.flip(0)};
+  document.addEventListener('keydown',function(e){
+    if(e.key==='ArrowRight')pf.flipNext();
+    if(e.key==='ArrowLeft')pf.flipPrev();
+  });
+  document.getElementById('full').onclick=function(){
+    try{
+      if(!document.fullscreenElement)document.documentElement.requestFullscreen();
+      else document.exitFullscreen();
+    }catch(e){}
+  };
+  var t;window.addEventListener('resize',function(){clearTimeout(t);t=setTimeout(function(){location.reload()},400)});
+})();
+</script>
+</body>
+</html>
