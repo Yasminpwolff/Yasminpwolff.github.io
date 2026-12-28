@@ -67,13 +67,13 @@ header>a{font-weight:900;color:var(--blue);text-decoration:none;text-transform:u
 #indice .chips a:hover{background:var(--blue);color:#fff}
 @media(max-width:860px){#home{grid-template-columns:minmax(0,1fr)}#home figure img{position:static;height:auto}#indice{padding-top:28px}}
 </style>
-<main id="home">
-  <figure><img src="pages/001.jpg" alt="Capa: Espaço Público e Informalidade, um estudo sobre carrinhos de ambulantes"></figure>
+<main id="home" hidden>
+  <figure><img src="../tfg/pages/001.jpg" alt="Capa: Espaço Público e Informalidade, um estudo sobre carrinhos de ambulantes"></figure>
   <nav id="indice" aria-labelledby="ht">
     <h1 id="ht">Sumário</h1>
     <p>Trabalho Final de Graduação de Yasmin Pires Wolff. Orientação: Naylor Vilas Boas.</p>
     <ol id="lista"></ol>
-    <p id="baixar"><a class="b" href="TFG-Yasmin-Pires-Wolff.pdf" download>Baixar o livro em PDF</a></p>
+    <p id="baixar"><a class="b" href="../tfg/TFG-Yasmin-Pires-Wolff.pdf" download>Baixar o livro em PDF</a></p>
   </nav>
 </main>
 
@@ -147,13 +147,13 @@ figure.pg figcaption b{color:var(--ink)}
   </div>
 </main>
 
-<script src="data.js"></script>
-<script src="page-flip.browser.js"></script>
+<script src="../tfg/data.js"></script>
+<script src="../tfg/page-flip.browser.js"></script>
 <script>
 {
-const $=i=>document.getElementById(i), img=n=>'pages/'+String(n).padStart(3,'0')+'.jpg';
+const $=i=>document.getElementById(i), LER=/\/tfg2(\/|$)/.test(location.pathname), img=n=>'../tfg/pages/'+String(n).padStart(3,'0')+'.jpg';
 const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
-const lk=(h,c,x)=>{const a=el('a',c,x);a.href='#'+h;return a};
+const lk=(h,c,x)=>{const a=el('a',c,x);a.href=(LER&&/^p\d+$/.test(h)?'../tfg/#':'#')+h;return a};
 const cart=s=>s.l===9, nivel=s=>cart(s)?2:s.l, ini=s=>s.p[0][0];
 $('volta').hidden=!location.hostname.endsWith('github.io');
 
@@ -237,17 +237,19 @@ addEventListener('keydown',e=>{if($('livro').hidden||e.target.tagName==='SELECT'
 let tr;addEventListener('resize',()=>{if($('livro').hidden)return;clearTimeout(tr);tr=setTimeout(()=>{if(innerWidth!==larg)montar()},250)});
 
 // ---------- troca de modo e rotas
-$('mLivro').onclick=()=>{const i=SECOES.findIndex(s=>'#'+s.id===location.hash);location.hash='p'+(i<0?1:ini(SECOES[i]))};
+$('mLivro').onclick=()=>{const i=SECOES.findIndex(s=>'#'+s.id===location.hash);if(LER)location.href='../tfg/#p'+(i<0?1:ini(SECOES[i]))};
 $('mSite').onclick=()=>{
-  if($('livro').hidden)return;
+  if(LER)return;
   const s=SECOES.find(s=>s.p.some(p=>p[0]===atual))||SECOES.find(s=>s.p.some(p=>p[0]===atual+1));
-  location.hash=atual<4||!s?'sumario':s.id;
+  location.href='../tfg2/#'+(atual<4||!s?'sumario':s.id);
 };
+// /tfg/ = sempre folhear; /tfg2/ = sempre ler como site
 function rota(){
   const h=location.hash.slice(1),m=/^p(\d+)$/.exec(h),i=SECOES.findIndex(s=>s.id===h);
-  $('livro').hidden=!m;$('secao').hidden=!!m||i<0;$('home').hidden=!!m||i>=0;
-  $('mSite').setAttribute('aria-pressed',!m);$('mLivro').setAttribute('aria-pressed',!!m);
-  if(m){atual=Math.min(TOTAL,Math.max(1,+m[1]));montar()}
+  if(LER&&m){location.replace('../tfg/#'+h);return}
+  $('livro').hidden=LER;$('secao').hidden=!LER||i<0;$('home').hidden=!LER||i>=0;
+  $('mSite').setAttribute('aria-pressed',LER);$('mLivro').setAttribute('aria-pressed',!LER);
+  if(!LER){atual=m?Math.min(TOTAL,Math.max(1,+m[1])):i>=0?ini(SECOES[i]):1;montar()}
   else if(i>=0)abrir(i);
   scrollTo(0,0);
 }
