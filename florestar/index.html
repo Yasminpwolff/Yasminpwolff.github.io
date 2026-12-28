@@ -51,7 +51,7 @@ h2{font-size:calc(var(--u)*58)}
 .croqui{pointer-events:none;mix-blend-mode:screen}.croqui img{object-fit:contain}
 .cartaz{background:#e9e7e1;color:#111;display:flex;flex-direction:column;padding:calc(var(--u)*16);transform:rotate(1.2deg);box-shadow:0 22px 50px rgba(0,0,0,.65)}
 .cartaz::before{content:"";position:absolute;left:50%;top:calc(var(--u)*-6);width:calc(var(--u)*13);aspect-ratio:1;border-radius:50%;background:var(--o)}
-.cartaz h2{display:contents;font-family:inherit}
+.cartaz{transition:transform .35s ease}.cartaz:hover,.cartaz:focus-visible{transform:rotate(0) scale(1.015)}
 .cartaz strong{font-weight:800;font-size:calc(var(--u)*32);line-height:1;letter-spacing:-.025em;text-transform:uppercase;white-space:nowrap}
 .cartaz strong+strong{order:2;text-align:right}
 .cartaz .im{order:1;flex:1;min-height:0;margin:calc(var(--u)*12) 0;background:#005490}
@@ -120,11 +120,11 @@ dialog button{position:absolute;right:0;bottom:100%;padding:.6em 0 .6em 1em;curs
   <div class="croqui" style="--x:780;--y:2460;--w1:516;--h1:367"><img src="img/croqui.png" alt="Croqui do mirante de rede: um deck que avança sobre o rio, com a palavra conexão" loading="lazy"></div>
   <button class="foto ponte" style="--x:62;--y:2870;--w1:1236;--h1:822"><img src="img/ponte.jpg" alt="Deck de madeira que entra no rio, com uma rede de pesca estendida até a água" loading="lazy"></button>
 
-  <section class="cartaz" style="--x:490;--y:3800;--w1:380;--h1:536">
-    <h2><strong>Conexões entre</strong> <strong>cidade e floresta</strong></h2>
+  <a class="cartaz" href="relatorio/" style="--x:490;--y:3800;--w1:380;--h1:536">
+    <strong>Conexões entre</strong> <strong>cidade e floresta</strong>
     <span class="im"><img src="img/mapa.jpg" alt="Mapa dos rios e da costa entre Belém e Oiapoque, em branco sobre azul (base: Google Maps)" loading="lazy"></span>
-    <span class="ir">Ateliê Florestar, UFRJ <em>2024</em></span>
-  </section>
+    <span class="ir">Ateliê Florestar, UFRJ <em>Abrir o relatório →</em></span>
+  </a>
 
   <nav class="pe" style="--x:66;--y:4390;--w1:1230;--h1:40" aria-label="Links"><a href="../">← Início</a><a href="../tfg/">TFG →</a></nav>
 </main>
