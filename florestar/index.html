@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="theme-color" content="#0b0b0c">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ateliê Florestar | Yasmin Pires Wolff</title>
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://yasminpwolff.github.io/florestar/">
+<meta property="og:title" content="Ateliê Florestar | Yasmin Pires Wolff">
+<meta property="og:description" content="De Belém ao Oiapoque, entre cidade e floresta">
+<meta property="og:image" content="https://yasminpwolff.github.io/florestar/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta name="author" content="Yasmin Pires Wolff">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="description" content="Ateliê Avançado Florestar, UFRJ, 2024. Uma viagem de Belém ao Oiapoque, entre cidade e floresta.">
+<style>
+@font-face{font-family:Bodoni;src:url(../fonts/bodoni-moda-latin-opsz-normal.woff2) format("woff2");font-weight:400 900;font-display:swap}
+@font-face{font-family:Archivo;src:url(../fonts/archivo-latin-wght-normal.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{--k:#0b0b0c;--w:#edebe6;--m:#9b9993;--l:rgba(237,235,230,.26);--o:#ff5a1f;--rio:#3f9bd6}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--k);color:var(--w);font-family:Archivo,Helvetica,Arial,sans-serif;line-height:1.45;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+img{display:block;width:100%;height:100%;object-fit:cover}
+button{font:inherit;color:inherit;background:none;border:0;cursor:zoom-in}
+:focus-visible{outline:2px solid var(--o);outline-offset:4px}
+.mural{--u:calc(min(100vw,1500px)/1360);position:relative;width:calc(var(--u)*1360);height:calc(var(--u)*3790);margin:0 auto}
+.mural>*{position:absolute;left:calc(var(--u)*var(--x));top:calc(var(--u)*var(--y));width:calc(var(--u)*var(--w1));height:calc(var(--u)*var(--h1))}
+.volta{font-size:max(14px,calc(var(--u)*17))}.volta:hover{color:var(--o)}
+h1,h2{font-family:Bodoni,Didot,serif;font-weight:400;line-height:1;letter-spacing:-.035em;white-space:nowrap}
+h1{font-size:calc(var(--u)*132)}
+h1 i,h2 i{color:var(--o);font-style:normal}
+h2{font-size:calc(var(--u)*58)}
+.fim h2{font-size:calc(var(--u)*96)}
+.quem{font-size:max(14px,calc(var(--u)*17))}
+.quem b{display:block;font-weight:600}
+.quem span,.lugar p,.fim p{color:var(--m)}
+.lugar p,.fim p{font-size:max(14px,calc(var(--u)*17));margin-top:.7em;max-width:22em}
+.fim p{max-width:27em;margin-top:1.4em}
+.foto{transform:rotate(var(--r,0deg));transition:transform .35s ease;box-shadow:0 18px 40px rgba(0,0,0,.6)}
+.foto:hover,.foto:focus-visible{transform:rotate(0) scale(1.015);z-index:5}
+.fita::before{content:"";position:absolute;z-index:2;left:50%;top:calc(var(--u)*-15);width:calc(var(--u)*92);height:calc(var(--u)*30);transform:translateX(-50%) rotate(-3deg);background:rgba(206,196,172,.82)}
+.fita.p::before{width:calc(var(--u)*62);height:calc(var(--u)*22);top:calc(var(--u)*-11)}
+.rio{pointer-events:none}
+.rio svg{display:block;width:100%;height:100%;overflow:visible;fill:none;stroke:var(--rio);stroke-width:2.5;stroke-linecap:round}
+.rio circle{fill:var(--rio);stroke:none}
+.croqui{pointer-events:none;mix-blend-mode:screen}.croqui img{object-fit:contain}
+.pe{display:flex;justify-content:space-between;font-size:max(15px,calc(var(--u)*18));font-weight:500}
+.pe a{padding:.45em 0}.pe a:hover{color:var(--o)}
+dialog{border:0;background:transparent;margin:auto;max-width:94vw;max-height:94vh;overflow:visible}
+dialog::backdrop{background:rgba(5,5,6,.93)}
+dialog img{width:auto;height:auto;max-width:94vw;max-height:90vh;object-fit:contain;cursor:zoom-out}
+dialog button{position:absolute;right:0;bottom:100%;padding:.6em 0 .6em 1em;cursor:pointer;color:#fff}
+@media(max-width:760px){
+ .mural{--u:calc(100vw/390);width:100%;height:auto;display:grid;grid-template-columns:repeat(6,1fr);gap:26px 14px;padding:20px 20px 40px 38px}
+ .mural>*{position:relative;left:auto;top:auto;width:auto;height:auto;grid-column:1/-1}
+ .mural::before{content:"";position:absolute;left:18px;top:250px;bottom:110px;border-left:2px solid var(--rio)}
+ .volta{padding:8px 0}
+ h1{font-size:calc(var(--u)*66)}h2{font-size:42px}.fim h2{font-size:calc(var(--u)*50)}
+ .quem{margin-top:-12px}
+ .lugar{margin-top:44px}.fim{margin-top:56px}
+ .lugar::before,.fim::before{content:"";position:absolute;left:-25px;top:17px;width:12px;height:12px;border-radius:50%;background:var(--rio)}
+ .foto{aspect-ratio:var(--w1)/var(--h1)}
+ .e{grid-column:1/4!important}.d{grid-column:4/7!important}
+ .ponte{margin-left:-38px;margin-right:-20px}
+ .rio{display:none}
+ .fita::before,.fita.p::before{width:76px;height:24px;top:-12px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main class="mural">
+  <div class="rio" style="--x:0;--y:0;--w1:1360;--h1:3790" aria-hidden="true"><svg viewBox="0 0 1360 3790">
+    <path d="M652 141C690 20 1345 20 1335 330C1325 600 1010 610 800 660C620 700 420 560 250 590C140 610 40 640 40 712C40 900 60 1040 300 1060C560 1080 780 1010 800 890C806 850 812 822 832 812C760 900 900 1420 760 1560C640 1680 520 1560 470 1700C430 1830 620 1800 720 1740C770 1712 800 1700 832 1690C900 1960 640 1990 640 2180C640 2380 40 2330 40 2560"/>
+    <path d="M40 2560C40 2700 36 2770 180 2790C400 2815 660 2780 676 2900" stroke-dasharray="3 15"/>
+    <circle cx="652" cy="141" r="8"/><circle cx="40" cy="712" r="8"/><circle cx="832" cy="812" r="8"/><circle cx="832" cy="1690" r="8"/><circle cx="40" cy="2560" r="8"/>
+  </svg></div>
+
+  <a class="volta" href="../" style="--x:66;--y:58;--w1:120;--h1:30">← início</a>
+  <h1 style="--x:62;--y:130;--w1:640;--h1:140">Florestar<i>.</i></h1>
+  <p class="quem" style="--x:66;--y:300;--w1:420;--h1:80"><b>De Belém ao Oiapoque, entre cidade e floresta</b><span>Ateliê Avançado Florestar<br>UFRJ, 2024</span></p>
+
+  <section class="lugar" style="--x:680;--y:110;--w1:260;--h1:140"><h2>Belém</h2><p>Prédios altos, cercados pela mata.</p></section>
+  <button class="foto fita" style="--x:960;--y:110;--w1:336;--h1:420;--r:1deg"><img src="img/vitoria-regia.jpg" alt="Vitórias-régias com uma flor rosa"></button>
+  <button class="foto fita p" style="--x:650;--y:292;--w1:246;--h1:328;--r:-1.1deg"><img src="img/cheiro-do-para.jpg" alt="Vidrinhos coloridos pendurados em uma barraca perto do Ver-o-Peso"></button>
+
+  <section class="lugar" style="--x:66;--y:682;--w1:330;--h1:140"><h2>Macapá</h2><p>A cidade avança sobre a floresta e chega ao rio Amazonas.</p></section>
+  <button class="foto fita" style="--x:66;--y:880;--w1:420;--h1:280;--r:-.8deg"><img src="img/fortaleza.jpg" alt="Construções brancas de telhado de barro dentro do forte, com um prédio ao fundo" loading="lazy"></button>
+  <button class="foto fita" style="--x:540;--y:750;--w1:226;--h1:339;--r:1.2deg"><img src="img/trapiche.jpg" alt="Trapiche de madeira que termina em um quiosque sobre o rio" loading="lazy"></button>
+
+  <section class="lugar" style="--x:860;--y:782;--w1:400;--h1:140"><h2>Afuá</h2><p>A “Veneza do Marajó”: carro não entra, só bicicleta e barco.</p></section>
+  <button class="foto fita" style="--x:860;--y:980;--w1:436;--h1:581;--r:.7deg"><img src="img/mergulho.jpg" alt="Silhueta de um salto no rio ao pôr do sol" loading="lazy"></button>
+  <button class="foto fita e" style="--x:510;--y:1180;--w1:290;--h1:387;--r:-1deg"><img src="img/barco.jpg" alt="Barco III Irmãos, azul e branco, em manutenção" loading="lazy"></button>
+  <button class="foto fita p d" style="--x:246;--y:1230;--w1:204;--h1:272;--r:1.1deg"><img src="img/rua-afua.jpg" alt="Rua sem carros com buganvílias" loading="lazy"></button>
+  <button class="foto fita" style="--x:66;--y:1580;--w1:360;--h1:384;--r:-.7deg"><img src="img/redes.jpg" alt="Redes penduradas no barco durante a travessia noturna do Amazonas" loading="lazy"></button>
+
+  <section class="lugar" style="--x:860;--y:1660;--w1:400;--h1:140"><h2>Oiapoque</h2><p>Na fronteira com a Guiana Francesa, o rio separa e também liga.</p></section>
+  <button class="foto fita" style="--x:960;--y:1860;--w1:336;--h1:504;--r:-.8deg"><img src="img/fronteira.jpg" alt="Barcos no rio Oiapoque, com a ponte ao fundo" loading="lazy"></button>
+  <button class="foto fita p e" style="--x:690;--y:1950;--w1:216;--h1:288;--r:1.2deg"><img src="img/toilette.jpg" alt="Banheiro de estrada com placas pintadas em português, francês e inglês" loading="lazy"></button>
+  <button class="foto fita d" style="--x:310;--y:2030;--w1:300;--h1:400;--r:.8deg"><img src="img/terra.jpg" alt="Barranco de terra vermelha sob o céu azul" loading="lazy"></button>
+
+  <section class="fim" style="--x:66;--y:2516;--w1:660;--h1:300"><h2>Ponte invisível<i>.</i></h2><p>Uma rede de pesca estendida do deck até a água, apontada para a outra margem. A ligação entre Brasil e Guiana Francesa existe todo dia nos barcos, mesmo sem aparecer.</p></section>
+  <div class="croqui" style="--x:780;--y:2460;--w1:516;--h1:367"><img src="img/croqui.png" alt="Croqui do mirante de rede: um deck que avança sobre o rio, com a palavra conexão" loading="lazy"></div>
+  <button class="foto ponte" style="--x:62;--y:2870;--w1:1236;--h1:822"><img src="img/ponte.jpg" alt="Deck de madeira que entra no rio, com uma rede de pesca estendida até a água" loading="lazy"></button>
+
+  <nav class="pe" style="--x:66;--y:3716;--w1:1230;--h1:40" aria-label="Links"><a href="../">← Início</a><a href="../tfg/">TFG →</a></nav>
+</main>
+<dialog aria-label="Foto ampliada"><button type="button">Fechar</button><img alt=""></dialog>
+<script>
+const d=document.querySelector('dialog'),g=d.querySelector('img');
+document.querySelectorAll('.foto').forEach(b=>b.addEventListener('click',()=>{const i=b.querySelector('img');g.src=i.src;g.alt=i.alt;d.showModal()}));
+d.addEventListener('click',()=>d.close());
+</script>
+</body>
+</html>
