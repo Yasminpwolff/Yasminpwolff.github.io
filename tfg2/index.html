@@ -214,11 +214,14 @@ function abrir(i){
 }
 
 // ---------- modo livro
+// páginas ainda sem foto: ficam fora do modo folhear (sempre em pares, para não inverter esquerda e direita)
+const PULAR=[112,113],PAGS=Array.from({length:TOTAL},(_,i)=>i+1).filter(n=>!PULAR.includes(n));
+const valida=n=>{n=Math.min(TOTAL,Math.max(1,n));while(PULAR.includes(n))n++;return n};
 let pf=null,atual=1,larg=0;
 const Z={3:[['s01',4.6,5.8,23,22],['s02',4.6,27.6,23,24],['s03',4.6,52,23,21],['s04',4.6,73.6,23,19.5]],62:[]};
 for(let k=0;k<13;k++)Z[62].push(['carrinho-'+String(k+1).padStart(2,'0'),k<6?45.2:69.8,24.4+(k<6?k:k-6)*9.45,21.8,6.8]);
 const alvo=h=>{const s=SECOES.find(s=>s.id===h);return s?ini(s):1};
-function perto(){document.querySelectorAll('.folha .in').forEach((d,i)=>{if(Math.abs(i+1-atual)<6&&!d.style.backgroundImage)d.style.backgroundImage='url('+img(i+1)+')'})}
+function perto(){document.querySelectorAll('.folha .in').forEach((d,i)=>{if(Math.abs(i-PAGS.indexOf(atual))<6&&!d.style.backgroundImage)d.style.backgroundImage='url('+img(PAGS[i])+')'})}
 function marca(){
   $('conta').textContent=atual+' / '+TOTAL;
   let m='';SECOES.forEach(s=>{if(ini(s)<=atual&&(!m||ini(s)>=alvo(m)))if(ini(s)!==alvo(m)||!m)m=s.id});$('ir').value=m;
@@ -230,13 +233,13 @@ function montar(){
   larg=innerWidth;const um=innerWidth<=760,W=$('palco').clientWidth-24,H=$('palco').clientHeight-24;
   let w=um?W:W/2,h=w*595/842;if(h>H){h=H;w=h*842/595}
   w=Math.floor(w);h=Math.floor(h);b.style.width=(um?w:2*w)+'px';b.style.height=h+'px';
-  const fs=[];for(let n=1;n<=TOTAL;n++){
+  const fs=[];for(const n of PAGS){
     const f=el('div','folha'),d=el('div','in');
     (Z[n]||[]).forEach(([id,x,y,lw,lh])=>{const a=lk('p'+alvo(id));a.setAttribute('aria-label',nome(SECOES.find(s=>s.id===id)));a.style.cssText=`left:${x}%;top:${y}%;width:${lw}%;height:${lh}%`;d.append(a)});
     f.append(d);b.append(f);fs.push(f)}
-  pf=new St.PageFlip(b,{width:w,height:h,size:'fixed',showCover:true,drawShadow:true,maxShadowOpacity:.4,flippingTime:matchMedia('(prefers-reduced-motion:reduce)').matches?1:650,usePortrait:um,mobileScrollSupport:false,startPage:atual-1});
+  pf=new St.PageFlip(b,{width:w,height:h,size:'fixed',showCover:true,drawShadow:true,maxShadowOpacity:.4,flippingTime:matchMedia('(prefers-reduced-motion:reduce)').matches?1:650,usePortrait:um,mobileScrollSupport:false,startPage:PAGS.indexOf(atual)});
   pf.loadFromHTML(fs);
-  pf.on('flip',e=>{atual=e.data+1;marca()});
+  pf.on('flip',e=>{atual=PAGS[e.data];marca()});
   marca();
 }
 $('ir').append(new Option('Ir para…',''),...SECOES.map(s=>new Option('\u00a0'.repeat(nivel(s)*3)+nome(s),s.id)));
@@ -258,7 +261,7 @@ function rota(){
   if(LER&&m){location.replace('../tfg/#'+h);return}
   $('livro').hidden=LER;$('secao').hidden=!LER||i<0;$('home').hidden=!LER||i>=0;
   $('mSite').setAttribute('aria-pressed',LER);$('mLivro').setAttribute('aria-pressed',!LER);
-  if(!LER){atual=m?Math.min(TOTAL,Math.max(1,+m[1])):i>=0?ini(SECOES[i]):1;montar()}
+  if(!LER){atual=m?valida(+m[1]):i>=0?ini(SECOES[i]):1;montar()}
   else if(i>=0)abrir(i);
   scrollTo(0,0);
 }
