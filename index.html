@@ -27,7 +27,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:zoom-in}
 :focus-visible{outline:2px solid var(--o);outline-offset:4px}
 .mural{--u:calc(min(100vw,1500px)/1360);position:relative;width:calc(var(--u)*1360);height:calc(var(--u)*1390);margin:0 auto}
 .mural>*{position:absolute;left:calc(var(--u)*var(--x));top:calc(var(--u)*var(--y));width:calc(var(--u)*var(--w1));height:calc(var(--u)*var(--h1))}
-h1{font-family:Bodoni,Didot,serif;font-weight:400;font-size:calc(var(--u)*196);line-height:1;letter-spacing:-.035em;white-space:nowrap}
+h1{font-family:Bodoni,Didot,serif;font-weight:400;font-size:calc(var(--u)*132);line-height:1;letter-spacing:-.035em;white-space:nowrap}
 h1 span{letter-spacing:-.11em}
 h1 i{color:var(--o);font-style:normal}
 .quem{font-size:max(14px,calc(var(--u)*17))}
@@ -58,7 +58,7 @@ dialog button{position:absolute;right:0;bottom:100%;padding:.6em 0 .6em 1em;curs
 @media(max-width:760px){
  .mural{--u:calc(100vw/390);width:100%;height:auto;display:grid;grid-template-columns:repeat(6,1fr);gap:22px 14px;padding:26px 20px 44px}
  .mural>*{position:relative;left:auto;top:auto;width:auto;height:auto;grid-column:1/-1}
- h1{font-size:calc(var(--u)*82)}
+ h1{font-size:calc(var(--u)*58)}
  .quem{margin-top:-12px}
  .tfg{height:calc(var(--u)*440)!important;margin:14px 6px 18px;padding:16px}
  .tfg strong{font-size:calc(var(--u)*31)}
@@ -78,8 +78,7 @@ dialog button{position:absolute;right:0;bottom:100%;padding:.6em 0 .6em 1em;curs
 </head>
 <body>
 <main class="mural">
-  <div class="tec" style="--x:40;--y:62;--w1:850;--h1:240" aria-hidden="true"><svg viewBox="0 0 850 240" preserveAspectRatio="none"><path vector-effect="non-scaling-stroke" d="M0 44H850M0 189H850M24 0V240M812 0V240"/></svg></div>
-  <h1 style="--x:62;--y:88;--w1:840;--h1:200"><span>W</span>elcome<i>.</i></h1>
+  <h1 style="--x:62;--y:150;--w1:640;--h1:140"><span>W</span>elcome<i>.</i></h1>
   <p class="quem" style="--x:66;--y:322;--w1:300;--h1:80"><b>Yasmin Pires Wolff</b><span>Arquitetura e fotografia urbana<br>Rio de Janeiro, Munique</span></p>
 
   <a class="tfg" href="tfg/" style="--x:960;--y:72;--w1:336;--h1:474" aria-label="Abrir o TFG Espaço Público e Informalidade">
