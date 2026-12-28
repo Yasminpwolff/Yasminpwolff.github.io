@@ -2,282 +2,42 @@
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Yasmin Pires Wolff: fotos e sobre</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;800&family=IBM+Plex+Mono:wght@400;500&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500&display=swap" rel="stylesheet">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fotos | Yasmin Pires Wolff</title>
 <style>
-  :root {
-    --ink: #0B0B0C;
-    --paper: #FDFDFB;
-    --concrete: #ECECE8;
-    --line: #D9D9D4;
-    --orange: #FF5A1F;
-    --blue: #1B2AA6;
-    --gray-text: #55534E;
-    --watermark: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyMDAiIGhlaWdodD0iMjYiIHZpZXdCb3g9IjAgMCAyMDAgMjYiPjxnIGZvbnQtZmFtaWx5PSJBcmNoaXZvLCBIZWx2ZXRpY2EsIEFyaWFsLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjExLjUiIGZvbnQtd2VpZ2h0PSI3MDAiIGxldHRlci1zcGFjaW5nPSIxLjYiPjx0ZXh0IHg9IjIiIHk9IjE3IiBmaWxsPSJub25lIiBzdHJva2U9ImJsYWNrIiBzdHJva2Utb3BhY2l0eT0iMC4zNSIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj5ZQVNNSU4gUElSRVMgV09MRkY8L3RleHQ+PHRleHQgeD0iMiIgeT0iMTciIGZpbGw9IndoaXRlIiBmaWxsLW9wYWNpdHk9IjAuOSI+WUFTTUlOIFBJUkVTIFdPTEZGPC90ZXh0PjwvZz48Y2lyY2xlIGN4PSIxOTAiIGN5PSIxMyIgcj0iNCIgZmlsbD0iI0ZGNUExRiIgc3Ryb2tlPSJibGFjayIgc3Ryb2tlLW9wYWNpdHk9IjAuMyIgc3Ryb2tlLXdpZHRoPSIxIi8+PC9zdmc+");
-  }
-
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
-
-  body {
-    background: var(--paper);
-    color: var(--ink);
-    font-family: 'Archivo', sans-serif;
-    line-height: 1.5;
-  }
-
-  a { color: inherit; }
-  img { display: block; width: 100%; height: 100%; object-fit: cover; }
-
-  .mono {
-    font-family: 'IBM Plex Mono', monospace;
-    font-size: 0.78rem;
-    letter-spacing: 0.01em;
-  }
-
-  /* ---------- NAV ---------- */
-  nav {
-    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
-    display: flex; justify-content: space-between; align-items: center;
-    height: 56px; padding: 0 2rem;
-    background: var(--paper);
-  }
-  nav ul { display: flex; gap: 2rem; list-style: none; }
-  nav a { text-decoration: none; font-size: 0.92rem; font-weight: 500; white-space: nowrap; padding: 0.8rem 0; }
-  nav a:hover { color: var(--blue); }
-  nav a.brand { font-weight: 800; letter-spacing: -0.01em; }
-  section[id] { scroll-margin-top: 56px; }
-
-  /* ---------- HERO ---------- */
-  .hero {
-    position: relative;
-    height: 100vh;
-    min-height: 660px;
-    display: flex;
-    align-items: flex-end;
-    overflow: hidden;
-    background: var(--ink);
-  }
-  .hero img {
-    position: absolute;
-    inset: 0;
-    filter: grayscale(0.15) contrast(1.05);
-  }
-  .hero::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(180deg, rgba(20,20,20,0.05) 0%, rgba(20,20,20,0.8) 100%);
-  }
-  .hero-content {
-    position: relative;
-    z-index: 2;
-    padding: 0 2rem 4rem;
-    width: 100%;
-    color: var(--paper);
-  }
-  .hero-content h1 {
-    font-size: clamp(2.4rem, 7vw, 5.6rem);
-    font-weight: 800;
-    line-height: 0.98;
-    letter-spacing: -0.02em;
-    max-width: 18ch;
-  }
-  .hero-content h1 em {
-    font-style: normal;
-    color: var(--orange);
-  }
-  .hero-meta {
-    margin-top: 1.6rem;
-    display: flex;
-    gap: 2.5rem;
-    flex-wrap: wrap;
-    align-items: baseline;
-    max-width: 60ch;
-  }
-  .hero-meta p { max-width: 34ch; color: #D8D5CC; font-size: 0.98rem; }
-  .hero-meta .mono { color: #9C9890; }
-
-  /* ---------- SECTION HEADERS ---------- */
-  .section-head {
-    display: grid;
-    gap: 0.6rem;
-    padding: 5rem 2rem 2.2rem;
-    max-width: 1200px;
-    margin: 0 auto;
-  }
-  .section-head .mono { color: var(--blue); font-weight: 600; }
-  .section-head h2 {
-    font-size: clamp(1.7rem, 3.6vw, 2.4rem);
-    font-weight: 800;
-    letter-spacing: -0.02em;
-  }
-  .section-head p { color: var(--gray-text); max-width: 58ch; font-size: 1.02rem; }
-
-  /* ---------- GALLERY ---------- */
-  .gallery { max-width: 1200px; margin: 0 auto; padding: 0 2rem 5rem; display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.9rem; }
-  .frame { position: relative; overflow: hidden; background: var(--concrete); aspect-ratio: 3/4; }
-
-  .frame img { transition: transform 0.5s ease; }
-  .frame:hover img { transform: scale(1.035); }
-
-  .frame::after {
-    content: '';
-    position: absolute; inset: 0;
-    background: var(--watermark) no-repeat right 0.7rem bottom 0.7rem / 150px 20px;
-    pointer-events: none;
-  }
-  .frame .tag {
-    position: absolute; left: 0; right: 0; bottom: 0; z-index: 2;
-    padding: 0.9rem 1rem;
-    color: var(--paper);
-    display: flex; justify-content: space-between;
-    font-size: 0.85rem;
-    font-weight: 500;
-  }
-  .frame .tag .mono { color: rgba(245,243,238,0.7); }
-
-  /* ---------- ABOUT ---------- */
-  .about {
-    max-width: 1200px; margin: 0 auto; padding: 5rem 2rem;
-    display: grid; grid-template-columns: 0.9fr 1.3fr; gap: 4rem; align-items: start;
-  }
-  .about-portrait { position: relative; aspect-ratio: 4/5; overflow: hidden; background: var(--concrete); }
-  .about-portrait::after {
-    content: '';
-    position: absolute; inset: 0;
-    background-image: var(--watermark);
-    background-repeat: no-repeat;
-    background-size: 150px 20px;
-    background-position: right 0.7rem bottom 0.7rem;
-    pointer-events: none;
-  }
-  .about .mono { color: var(--blue); font-weight: 600; display: block; margin-bottom: 1.2rem; }
-  .about h2 { font-size: clamp(1.7rem, 3.2vw, 2.2rem); font-weight: 800; letter-spacing: -0.02em; margin-bottom: 1.2rem; }
-  .about p { font-family: 'Source Serif 4', serif; font-size: 1.12rem; color: #292722; max-width: 58ch; margin-bottom: 1rem; }
-  .about .credentials {
-    margin-top: 1.6rem;
-    display: grid;
-    gap: 0.5rem;
-    padding-top: 1.4rem;
-    border-top: 1px solid var(--line);
-    max-width: 58ch;
-  }
-  .about .credentials .row { display: flex; justify-content: space-between; gap: 1rem; font-size: 0.92rem; }
-  .about .credentials .row span:first-child { color: var(--gray-text); }
-
-  /* ---------- CONTACT ---------- */
-  .contact { background: var(--concrete); padding: 5rem 2rem 6rem; }
-  .contact-inner { max-width: 680px; margin: 0 auto; }
-  .contact-inner .mono { color: var(--blue); font-weight: 600; display: block; margin-bottom: 0.8rem; }
-  .contact-inner h2 { font-size: clamp(1.7rem, 3.6vw, 2.4rem); font-weight: 800; letter-spacing: -0.02em; margin-bottom: 0.7rem; }
-  .contact-inner > p { color: var(--gray-text); margin-bottom: 2rem; font-size: 1.02rem; max-width: 50ch; }
-
-  .contact-links { display: flex; gap: 1.2rem; flex-wrap: wrap; }
-  .contact-links a {
-    text-decoration: none;
-    border: 1px solid var(--ink);
-    padding: 0.7rem 1.3rem;
-    font-size: 0.92rem;
-    font-weight: 500;
-    transition: background 0.15s ease, color 0.15s ease;
-  }
-  .contact-links a:hover { background: var(--blue); border-color: var(--blue); color: var(--paper); }
-
-
-  footer {
-    padding: 2.2rem 2rem; display: flex; justify-content: space-between;
-    font-size: 0.85rem; color: var(--gray-text); max-width: 1200px; margin: 0 auto;
-    flex-wrap: wrap; gap: 0.6rem;
-  }
-
-  @media (max-width: 860px) {
-    nav { padding: 0 1.2rem; }
-    nav ul { gap: 1.1rem; }
-    nav a { font-size: 0.86rem; }
-    .gallery { grid-template-columns: repeat(2, 1fr); }
-    .frame::after { background-size: 105px 14px; }
-    .about { grid-template-columns: 1fr; gap: 2rem; }
-    
-  }
-  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
-
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#0b0b0c;color:#edebe6;font-family:Helvetica,Arial,sans-serif}
+.volta{display:inline-flex;align-items:center;justify-content:center;width:48px;height:48px;margin:14px 0 0 14px;color:inherit}
+.volta:hover{color:#ff5a1f}
+main{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;max-width:1500px;margin:0 auto;padding:12px 26px 40px}
+main button{display:block;border:0;background:#1a1a1b;aspect-ratio:3/4;overflow:hidden;cursor:zoom-in}
+main img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .4s ease}
+main button:hover img{transform:scale(1.03)}
+:focus-visible{outline:2px solid #ff5a1f;outline-offset:3px}
+dialog{border:0;background:transparent;margin:auto;max-width:96vw;max-height:96vh}
+dialog::backdrop{background:rgba(5,5,6,.95)}
+dialog img{display:block;max-width:96vw;max-height:94vh;cursor:zoom-out}
+@media(max-width:760px){main{grid-template-columns:repeat(2,1fr);gap:8px;padding:8px 8px 24px}.volta{margin:6px 0 0 4px}}
+@media(prefers-reduced-motion:reduce){main img{transition:none}}
 </style>
 </head>
 <body>
-
-<nav>
-  <a class="brand" href="./">YASMIN PIRES WOLFF</a>
-  <ul>
-    <li><a href="#trabalhos">Fotos</a></li>
-    <li><a href="tfg/">TFG</a></li>
-    <li><a href="#sobre">Sobre</a></li>
-  </ul>
-</nav>
-
-<header class="hero">
-  <img src="img/foto-01.jpg" alt="Fachada modernista com janelas laranja">
-  <div class="hero-content">
-    <h1>A cidade lida como<br>plano <em>e</em> imagem</h1>
-    <div class="hero-meta">
-      <p>Fotografia urbana e arquitetônica</p>
-    </div>
-  </div>
-</header>
-
-<section id="trabalhos">
-  <div class="section-head">
-    <h2>Trabalhos recentes</h2>
-    <p>Fachadas, texturas e recortes de cor registrados nas cidades por onde passei estudando e trabalhando com arquitetura.</p>
-  </div>
-
-  <div class="gallery">
-    <div class="frame"><img src="img/foto-02.jpg" alt="Rua de comércio com a bandeira do Brasil" loading="lazy"></div>
-    <div class="frame"><img src="img/foto-03.jpg" alt="Torres de concreto ligadas por passarelas" loading="lazy"></div>
-    <div class="frame"><img src="img/foto-04.jpg" alt="Rua com bandeiras vermelhas" loading="lazy"></div>
-    <div class="frame"><img src="img/foto-05.jpg" alt="Vãos ovais vermelhos em parede de concreto" loading="lazy"></div>
-    <div class="frame"><img src="img/foto-06.jpg" alt="Janelas alaranjadas em série" loading="lazy"></div>
-    <div class="frame"><img src="img/foto-07.jpg" alt="Prédio amarelo de esquina visto de cima" loading="lazy"></div>
-    <div class="frame"><img src="img/foto-08.jpg" alt="Fachada amarela com janelas brancas" loading="lazy"></div>
-    <div class="frame"><img src="img/foto-09.jpg" alt="Painel de azulejos azuis em fachada" loading="lazy"></div>
-  </div>
-</section>
-
-<section id="sobre" class="about">
-  <div class="about-portrait"><img src="img/foto-08.jpg" alt="Fachada amarela com janelas brancas" loading="lazy"></div>
-  <div>
-    <h2>Da planta baixa para a lente</h2>
-    <p>Sou arquiteta e urbanista, formada Magna Cum Laude pela FAU-UFRJ, com intercâmbio na Technical University of Munich. Fotografo as cidades onde estudo e trabalho como extensão do mesmo olhar que uso nos projetos: leitura de espaço, escala e luz.</p>
-    <p>Minha pesquisa sobre infraestrutura urbana herdada do Rio de Janeiro (bolsa FAPERJ) me aproximou de fachadas, estruturas e texturas que normalmente passam despercebidas. Fui contribuinte do Pavilhão Brasileiro na Bienal de Arquitetura de Veneza 2025 e representante selecionada na Bienal de Arquitetura de São Paulo 2025.</p>
-    <div class="credentials">
-      <div class="row"><span>Formação</span><span>Arquitetura e Urbanismo — FAU-UFRJ, Magna Cum Laude (9.1/10)</span></div>
-      <div class="row"><span>Intercâmbio</span><span>Technical University of Munich</span></div>
-      <div class="row"><span>Atualmente</span><span>MSc Management — TUM, a partir de out/2026</span></div>
-      <div class="row"><span>Destaques</span><span>Bienal de Veneza 2025 · Bienal de SP 2025</span></div>
-      <div class="row"><span>Idiomas</span><span>Português · Inglês (C1) · Alemão (B1)</span></div>
-    </div>
-  </div>
-</section>
-
-<section id="contato" class="contact">
-  <div class="contact-inner">
-    <h2>Contato</h2>
-    <p>Para conversar sobre um trabalho ou uma foto.</p>
-    <div class="contact-links">
-      <a href="https://www.instagram.com/yasmin.pires.wolff/" target="_blank" rel="noopener">Instagram ↗</a>
-      <a href="https://www.linkedin.com/in/yasmin-pwolff/" target="_blank" rel="noopener">LinkedIn ↗</a>
-      <a href="mailto:yasminwolff.yw@gmail.com">E-mail</a>
-    </div>
-  </div>
-</section>
-
-<footer>
-  <span>Yasmin Pires Wolff — fotografia urbana e arquitetônica</span>
-  <span>© 2026</span>
-</footer>
-
+<a class="volta" href="./" aria-label="Voltar ao início"><svg width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M24 13H3M11 5l-8 8 8 8"/></svg></a>
+<main>
+  <button><img src="img/foto-02.jpg" alt="Rua de comércio com a bandeira do Brasil"></button>
+  <button><img src="img/foto-03.jpg" alt="Torres de concreto ligadas por passarelas"></button>
+  <button><img src="img/foto-04.jpg" alt="Rua com bandeiras vermelhas"></button>
+  <button><img src="img/foto-05.jpg" alt="Vãos ovais vermelhos em parede de concreto"></button>
+  <button><img src="img/foto-06.jpg" alt="Janelas alaranjadas em série"></button>
+  <button><img src="img/foto-07.jpg" alt="Prédio amarelo de esquina visto de cima"></button>
+  <button><img src="img/foto-08.jpg" alt="Fachada amarela com janelas brancas"></button>
+  <button><img src="img/foto-09.jpg" alt="Painel de azulejos azuis em fachada"></button>
+</main>
+<dialog aria-label="Foto ampliada, toque para fechar"><img alt="" tabindex="0"></dialog>
+<script>
+const d=document.querySelector('dialog'),g=d.querySelector('img');
+document.querySelectorAll('main button').forEach(b=>b.addEventListener('click',()=>{const i=b.firstElementChild;g.src=i.src;g.alt=i.alt;d.showModal()}));
+d.addEventListener('click',()=>d.close());
+</script>
 </body>
 </html>
