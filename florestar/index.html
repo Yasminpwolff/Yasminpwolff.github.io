@@ -25,7 +25,7 @@ a{color:inherit;text-decoration:none}
 img{display:block;width:100%;height:100%;object-fit:cover}
 button{font:inherit;color:inherit;background:none;border:0;cursor:zoom-in}
 :focus-visible{outline:2px solid var(--o);outline-offset:4px}
-.mural{--u:calc(min(100vw,1500px)/1360);position:relative;width:calc(var(--u)*1360);height:calc(var(--u)*3790);margin:0 auto}
+.mural{--u:calc(min(100vw,1500px)/1360);position:relative;width:calc(var(--u)*1360);height:calc(var(--u)*4460);margin:0 auto}
 .mural>*{position:absolute;left:calc(var(--u)*var(--x));top:calc(var(--u)*var(--y));width:calc(var(--u)*var(--w1));height:calc(var(--u)*var(--h1))}
 .volta{font-size:max(14px,calc(var(--u)*17))}.volta:hover{color:var(--o)}
 h1,h2{font-family:Bodoni,Didot,serif;font-weight:400;line-height:1;letter-spacing:-.035em;white-space:nowrap}
@@ -46,6 +46,14 @@ h2{font-size:calc(var(--u)*58)}
 .rio svg{display:block;width:100%;height:100%;overflow:visible;fill:none;stroke:var(--rio);stroke-width:2.5;stroke-linecap:round}
 .rio circle{fill:var(--rio);stroke:none}
 .croqui{pointer-events:none;mix-blend-mode:screen}.croqui img{object-fit:contain}
+.cartaz{background:#e9e7e1;color:#111;display:flex;flex-direction:column;padding:calc(var(--u)*16);transform:rotate(1.2deg);box-shadow:0 22px 50px rgba(0,0,0,.65)}
+.cartaz::before{content:"";position:absolute;left:50%;top:calc(var(--u)*-6);width:calc(var(--u)*13);aspect-ratio:1;border-radius:50%;background:var(--o)}
+.cartaz h2{display:contents;font-family:inherit}
+.cartaz strong{font-weight:800;font-size:calc(var(--u)*32);line-height:1;letter-spacing:-.025em;text-transform:uppercase;white-space:nowrap}
+.cartaz strong+strong{order:2;text-align:right}
+.cartaz .im{order:1;flex:1;min-height:0;margin:calc(var(--u)*12) 0;background:#005490}
+.cartaz .ir{order:3;display:flex;justify-content:space-between;align-items:center;font-weight:600;font-size:max(14px,calc(var(--u)*16));margin-top:calc(var(--u)*10)}
+.cartaz .ir em{font-style:normal;background:var(--o);padding:.35em .8em}
 .pe{display:flex;justify-content:space-between;font-size:max(15px,calc(var(--u)*18));font-weight:500}
 .pe a{padding:.45em 0}.pe a:hover{color:var(--o)}
 dialog{border:0;background:transparent;margin:auto;max-width:94vw;max-height:94vh;overflow:visible}
@@ -55,7 +63,7 @@ dialog button{position:absolute;right:0;bottom:100%;padding:.6em 0 .6em 1em;curs
 @media(max-width:760px){
  .mural{--u:calc(100vw/390);width:100%;height:auto;display:grid;grid-template-columns:repeat(6,1fr);gap:26px 14px;padding:20px 20px 40px 38px}
  .mural>*{position:relative;left:auto;top:auto;width:auto;height:auto;grid-column:1/-1}
- .mural::before{content:"";position:absolute;left:18px;top:250px;bottom:110px;border-left:2px solid var(--rio)}
+ .mural::before{content:"";position:absolute;left:18px;top:250px;bottom:calc(var(--u)*440 + 200px);border-left:2px solid var(--rio)}
  .volta{padding:8px 0}
  h1{font-size:calc(var(--u)*66)}h2{font-size:42px}.fim h2{font-size:calc(var(--u)*50)}
  .quem{margin-top:-12px}
@@ -64,6 +72,8 @@ dialog button{position:absolute;right:0;bottom:100%;padding:.6em 0 .6em 1em;curs
  .foto{aspect-ratio:var(--w1)/var(--h1)}
  .e{grid-column:1/4!important}.d{grid-column:4/7!important}
  .ponte{margin-left:-38px;margin-right:-20px}
+ .cartaz{height:calc(var(--u)*440)!important;margin:26px 6px 14px -12px;padding:16px}
+ .cartaz strong{font-size:calc(var(--u)*29)}
  .rio{display:none}
  .fita::before,.fita.p::before{width:76px;height:24px;top:-12px}
 }
@@ -72,9 +82,9 @@ dialog button{position:absolute;right:0;bottom:100%;padding:.6em 0 .6em 1em;curs
 </head>
 <body>
 <main class="mural">
-  <div class="rio" style="--x:0;--y:0;--w1:1360;--h1:3790" aria-hidden="true"><svg viewBox="0 0 1360 3790">
+  <div class="rio" style="--x:0;--y:0;--w1:1360;--h1:4460" aria-hidden="true"><svg viewBox="0 0 1360 4460">
     <path d="M652 141C690 20 1345 20 1335 330C1325 600 1010 610 800 660C620 700 420 560 250 590C140 610 40 640 40 712C40 900 60 1040 300 1060C560 1080 780 1010 800 890C806 850 812 822 832 812C760 900 900 1420 760 1560C640 1680 520 1560 470 1700C430 1830 620 1800 720 1740C770 1712 800 1700 832 1690C900 1960 640 1990 640 2180C640 2380 40 2330 40 2560"/>
-    <path d="M40 2560C40 2700 36 2770 180 2790C400 2815 660 2780 676 2900" stroke-dasharray="3 15"/>
+    <path d="M40 2560C40 2700 36 2770 180 2790C400 2815 660 2780 676 2900M690 3708V3792" stroke-dasharray="3 15"/>
     <circle cx="652" cy="141" r="8"/><circle cx="40" cy="712" r="8"/><circle cx="832" cy="812" r="8"/><circle cx="832" cy="1690" r="8"/><circle cx="40" cy="2560" r="8"/>
   </svg></div>
 
@@ -105,7 +115,13 @@ dialog button{position:absolute;right:0;bottom:100%;padding:.6em 0 .6em 1em;curs
   <div class="croqui" style="--x:780;--y:2460;--w1:516;--h1:367"><img src="img/croqui.png" alt="Croqui do mirante de rede: um deck que avança sobre o rio, com a palavra conexão" loading="lazy"></div>
   <button class="foto ponte" style="--x:62;--y:2870;--w1:1236;--h1:822"><img src="img/ponte.jpg" alt="Deck de madeira que entra no rio, com uma rede de pesca estendida até a água" loading="lazy"></button>
 
-  <nav class="pe" style="--x:66;--y:3716;--w1:1230;--h1:40" aria-label="Links"><a href="../">← Início</a><a href="../tfg/">TFG →</a></nav>
+  <section class="cartaz" style="--x:490;--y:3800;--w1:380;--h1:536">
+    <h2><strong>Conexões entre</strong> <strong>cidade e floresta</strong></h2>
+    <span class="im"><img src="img/mapa.jpg" alt="Mapa dos rios e da costa entre Belém e Oiapoque, em branco sobre azul (base: Google Maps)" loading="lazy"></span>
+    <span class="ir">Ateliê Florestar, UFRJ <em>2024</em></span>
+  </section>
+
+  <nav class="pe" style="--x:66;--y:4390;--w1:1230;--h1:40" aria-label="Links"><a href="../">← Início</a><a href="../tfg/">TFG →</a></nav>
 </main>
 <dialog aria-label="Foto ampliada"><button type="button">Fechar</button><img alt=""></dialog>
 <script>
