@@ -14,6 +14,8 @@
 <meta name="author" content="Yasmin Pires Wolff">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="description" content="Arquitetura e fotografia urbana. Fotos e o TFG Espaço Público e Informalidade.">
+<link rel="alternate" hreflang="pt-BR" href="https://yasminpwolff.github.io/">
+<link rel="alternate" hreflang="en" href="https://yasminpwolff.github.io/en/">
 <style>
 @font-face{font-family:Bodoni;src:url(fonts/bodoni-moda-latin-opsz-normal.woff2) format("woff2");font-weight:400 900;font-display:swap}
 @font-face{font-family:Bodoni;src:url(fonts/bodoni-moda-latin-opsz-italic.woff2) format("woff2");font-weight:400 900;font-style:italic;font-display:swap}
@@ -48,6 +50,7 @@ h1 i{color:var(--o);font-style:normal}
 .cor{display:flex;flex-direction:column}.cor i{flex:1}
 .tec{pointer-events:none}.tec svg{display:block;width:100%;height:100%;overflow:visible;fill:none;stroke:var(--l);stroke-width:1}
 .des{pointer-events:none}.des img{object-fit:contain}
+.lang{font-size:max(14px,calc(var(--u)*17));text-align:right}.lang:hover{color:var(--o)}
 .links{display:flex;flex-direction:column;gap:.35em;font-size:max(15px,calc(var(--u)*18));font-weight:500}
 .links a{border-bottom:1px solid var(--l);padding:.45em 0;display:flex;justify-content:space-between}
 .links a:hover{border-color:var(--o);color:var(--o)}
@@ -72,12 +75,14 @@ dialog button{position:absolute;right:0;bottom:100%;padding:.6em 0 .6em 1em;curs
  .cor{flex-direction:row;height:12px!important;grid-column:1/4!important}
  .tec{display:none}
  .fita::before,.fita.p::before{width:76px;height:24px;top:-12px}
+ .lang{position:absolute!important;right:20px;top:14px!important;padding:8px 0}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
 <main class="mural">
+  <a class="lang" href="en/" lang="en" hreflang="en" aria-label="View this page in English" style="--x:1196;--y:24;--w1:100;--h1:30">English</a>
   <h1 style="--x:62;--y:150;--w1:640;--h1:140"><span>W</span>elcome<i>.</i></h1>
   <p class="quem" style="--x:66;--y:322;--w1:300;--h1:80"><b>Yasmin Pires Wolff</b><span>Arquitetura e fotografia urbana<br>Rio de Janeiro, Munique</span></p>
 

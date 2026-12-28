@@ -15,12 +15,14 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="claude:search" content="Trabalho final de graduação em arquitetura sobre carrinhos de ambulantes no Rio de Janeiro. Abre em um sumário clicável; cada tópico pode ser lido como site ou folheado como livro de 140 páginas. Azul de cianotipia e laranja, títulos em caixa-alta.">
 <meta name="description" content="Trabalho Final de Graduação em Arquitetura e Urbanismo (UFRJ): um estudo sobre carrinhos de ambulantes no Rio de Janeiro. Orientação: Naylor Vilas Boas.">
+<link rel="alternate" hreflang="pt-BR" href="https://yasminpwolff.github.io/tfg2/">
+<link rel="alternate" hreflang="en" href="https://yasminpwolff.github.io/en/tfg2/">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;900&family=Crimson+Pro:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light;--blue:#005490;--orange:#D67500;--ink:#14202b;--soft:#51616f;--line:#cfdae4;--bg:#fff}
+:root{color-scheme:light;--blue:#005490;--orange:#D67500;--ink:#14202b;--soft:#51616f;--line:#cfdae4;--bg:#fff;--topo:65px}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
-html{scroll-padding-top:72px}
+html{scroll-padding-top:calc(var(--topo) + 11px)}
 body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.5 Archivo,Helvetica,Arial,sans-serif}
 a{color:inherit}
 h1,h2,h3{margin:0;color:var(--blue);line-height:1.05;text-wrap:balance}
@@ -37,12 +39,14 @@ header>a{font-weight:900;color:var(--blue);text-decoration:none;text-transform:u
 .modo{display:flex;flex:none}
 .modo button{background:#e8eff5;color:var(--blue)}
 .modo button[aria-pressed=true]{background:var(--blue);color:#fff}
-#volta{font-size:14px;font-weight:700;text-transform:none}
-@media(max-width:480px){header{padding:6px 12px}header>a{font-size:13px}.modo button{padding:0 11px;font-size:14px}}
+header>a#volta,header>a#lang{font-size:14px;font-weight:700;text-transform:none}
+header>a:first-child{margin-right:auto}
+@media(max-width:480px){:root{--topo:104px}header{flex-wrap:wrap;padding:6px 12px;gap:4px 16px}header>a{font-size:13px}.modo{width:100%}.modo button{flex:1}.modo button{padding:0 11px;font-size:14px}}
 </style>
 <header>
   <a href="#sumario">Espaço público<br>e informalidade</a>
   <a id="volta" href="../" hidden>Portfólio</a>
+  <a id="lang" href="../en/tfg2/" lang="en" hreflang="en" aria-label="View this page in English">English</a>
   <div class="modo" role="group" aria-label="Modo de visualização">
     <button id="mSite" aria-pressed="true">Ler como site</button>
     <button id="mLivro" aria-pressed="false">Folhear</button>
@@ -134,7 +138,7 @@ figure.pg figcaption b{color:var(--ink)}
 </main>
 
 <style>
-#livro{height:calc(100vh - 61px);height:calc(100dvh - 61px);background:#062c49;color:#fff;display:flex;flex-direction:column}
+#livro{height:calc(100vh - var(--topo));height:calc(100dvh - var(--topo));background:#062c49;color:#fff;display:flex;flex-direction:column}
 #palco{flex:1;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
 .folha{background:#fff}
 .folha .in{position:absolute;inset:0;background:#fff center/100% 100% no-repeat}
@@ -164,6 +168,8 @@ const $=i=>document.getElementById(i), LER=/\/tfg2(\/|$)/.test(location.pathname
 const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
 const lk=(h,c,x)=>{const a=el('a',c,x);a.href=(LER&&/^p\d+$/.test(h)?'../tfg/#':'#')+h;return a};
 const cart=s=>s.l===9, nivel=s=>cart(s)?2:s.l, ini=s=>s.p[0][0];
+// troca de idioma: abre o mesmo tópico ou a mesma página do livro
+$('lang').onclick=e=>{e.preventDefault();location.href=$('lang').getAttribute('href')+location.hash};
 $('volta').hidden=!location.hostname.endsWith('github.io');
 
 // ---------- sumário

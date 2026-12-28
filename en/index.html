@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yasmin Pires Wolff</title>
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://yasminpwolff.github.io/en/">
+<meta property="og:title" content="Yasmin Pires Wolff">
+<meta property="og:description" content="Architecture and urban photography">
+<meta property="og:image" content="https://yasminpwolff.github.io/img/og-inicio.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta name="author" content="Yasmin Pires Wolff">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="description" content="Architecture and urban photography. Photos and the undergraduate thesis Public Space and Informality.">
+<link rel="alternate" hreflang="pt-BR" href="https://yasminpwolff.github.io/">
+<link rel="alternate" hreflang="en" href="https://yasminpwolff.github.io/en/">
+<style>
+@font-face{font-family:Bodoni;src:url(../fonts/bodoni-moda-latin-opsz-normal.woff2) format("woff2");font-weight:400 900;font-display:swap}
+@font-face{font-family:Bodoni;src:url(../fonts/bodoni-moda-latin-opsz-italic.woff2) format("woff2");font-weight:400 900;font-style:italic;font-display:swap}
+@font-face{font-family:Archivo;src:url(../fonts/archivo-latin-wght-normal.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{--k:#0b0b0c;--w:#edebe6;--m:#9b9993;--l:rgba(237,235,230,.26);--o:#ff5a1f;--az:#005490}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--k);color:var(--w);font-family:Archivo,Helvetica,Arial,sans-serif;line-height:1.45;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+img{display:block;width:100%;height:100%;object-fit:cover}
+button{font:inherit;color:inherit;background:none;border:0;cursor:zoom-in}
+:focus-visible{outline:2px solid var(--o);outline-offset:4px}
+.mural{--u:calc(min(100vw,1500px)/1360);position:relative;width:calc(var(--u)*1360);height:calc(var(--u)*1390);margin:0 auto}
+.mural>*{position:absolute;left:calc(var(--u)*var(--x));top:calc(var(--u)*var(--y));width:calc(var(--u)*var(--w1));height:calc(var(--u)*var(--h1))}
+h1{font-family:Bodoni,Didot,serif;font-weight:400;font-size:calc(var(--u)*132);line-height:1;letter-spacing:-.035em;white-space:nowrap}
+h1 span{letter-spacing:-.11em}
+h1 i{color:var(--o);font-style:normal}
+.quem{font-size:max(14px,calc(var(--u)*17))}
+.quem b{display:block;font-weight:600}
+.quem span{color:var(--m)}
+.foto{transform:rotate(var(--r,0deg));transition:transform .35s ease;box-shadow:0 18px 40px rgba(0,0,0,.6)}
+.foto:hover,.foto:focus-visible,.tfg:hover{transform:rotate(0) scale(1.015);z-index:5}
+.fita::before{content:"";position:absolute;z-index:2;left:50%;top:calc(var(--u)*-15);width:calc(var(--u)*92);height:calc(var(--u)*30);transform:translateX(-50%) rotate(-3deg);background:rgba(206,196,172,.82)}
+.fita.p::before{width:calc(var(--u)*62);height:calc(var(--u)*22);top:calc(var(--u)*-11)}
+.tfg{background:#e9e7e1;color:#111;display:flex;flex-direction:column;padding:calc(var(--u)*16);transform:rotate(1.2deg);transition:transform .35s ease;box-shadow:0 22px 50px rgba(0,0,0,.65)}
+.tfg::before{content:"";position:absolute;left:50%;top:calc(var(--u)*-6);width:calc(var(--u)*13);aspect-ratio:1;border-radius:50%;background:var(--o)}
+.tfg strong{font-weight:800;font-size:calc(var(--u)*30);line-height:1;letter-spacing:-.025em;text-transform:uppercase;white-space:nowrap}
+.tfg .im{flex:1;min-height:0;margin:calc(var(--u)*12) 0;background:var(--az)}
+.tfg .ir{display:flex;justify-content:space-between;align-items:center;font-weight:600;font-size:max(14px,calc(var(--u)*16));margin-top:calc(var(--u)*10)}
+.tfg .ir em{font-style:normal;background:var(--o);color:#111;padding:.35em .8em}
+.lema{font-family:Bodoni,Didot,serif;font-size:calc(var(--u)*50);line-height:1.04;letter-spacing:-.02em}
+.lema i{color:var(--o)}
+.cor{display:flex;flex-direction:column}.cor i{flex:1}
+.tec{pointer-events:none}.tec svg{display:block;width:100%;height:100%;overflow:visible;fill:none;stroke:var(--l);stroke-width:1}
+.des{pointer-events:none}.des img{object-fit:contain}
+.lang{font-size:max(14px,calc(var(--u)*17));text-align:right}.lang:hover{color:var(--o)}
+.links{display:flex;flex-direction:column;gap:.35em;font-size:max(15px,calc(var(--u)*18));font-weight:500}
+.links a{border-bottom:1px solid var(--l);padding:.45em 0;display:flex;justify-content:space-between}
+.links a:hover{border-color:var(--o);color:var(--o)}
+dialog{border:0;background:transparent;margin:auto;max-width:94vw;max-height:94vh;overflow:visible}
+dialog::backdrop{background:rgba(5,5,6,.93)}
+dialog img{width:auto;height:auto;max-width:94vw;max-height:90vh;object-fit:contain;cursor:zoom-out}
+dialog button{position:absolute;right:0;bottom:100%;padding:.6em 0 .6em 1em;cursor:pointer;color:#fff}
+@media(max-width:760px){
+ .mural{--u:calc(100vw/390);width:100%;height:auto;display:grid;grid-template-columns:repeat(6,1fr);gap:22px 14px;padding:26px 20px 44px}
+ .mural>*{position:relative;left:auto;top:auto;width:auto;height:auto;grid-column:1/-1}
+ h1{font-size:calc(var(--u)*58)}
+ .quem{margin-top:-12px}
+ .tfg{height:calc(var(--u)*440)!important;margin:14px 6px 18px;padding:16px}
+ .tfg strong{font-size:calc(var(--u)*31)}
+ .foto{aspect-ratio:3/4}
+ .f1{grid-column:1/-1!important;aspect-ratio:4/5}
+ .f2,.f4,.f6{grid-column:1/4!important}.f3,.f5,.f7{grid-column:4/7!important}
+ .f3,.f5,.f7{margin-top:26px;margin-bottom:-26px}
+ .f8{grid-column:1/-1!important;aspect-ratio:900/669;margin-top:26px}
+ .lema{font-size:calc(var(--u)*42);margin:22px 0 4px}
+ .des{grid-column:2/6!important}
+ .cor{flex-direction:row;height:12px!important;grid-column:1/4!important}
+ .tec{display:none}
+ .fita::before,.fita.p::before{width:76px;height:24px;top:-12px}
+ .lang{position:absolute!important;right:20px;top:14px!important;padding:8px 0}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main class="mural">
+  <a class="lang" href="../" lang="pt-BR" hreflang="pt-BR" aria-label="Ver esta página em português" style="--x:1196;--y:24;--w1:100;--h1:30">Português</a>
+  <h1 style="--x:62;--y:150;--w1:640;--h1:140"><span>W</span>elcome<i>.</i></h1>
+  <p class="quem" style="--x:66;--y:322;--w1:300;--h1:80"><b>Yasmin Pires Wolff</b><span>Architecture and urban photography<br>Rio de Janeiro, Munich</span></p>
+
+  <a class="tfg" href="tfg2/" style="--x:960;--y:72;--w1:336;--h1:474" aria-label="Open the thesis Public Space and Informality">
+    <strong>Public space</strong>
+    <span class="im"><img src="../img/tfg-carrinho.jpg" alt="Street vendor cart as a cyanotype"></span>
+    <strong style="text-align:right">and informality</strong>
+    <span class="ir">Architecture, UFRJ <em>Open thesis →</em></span>
+  </a>
+
+  <button class="foto f1 fita" style="--x:392;--y:352;--w1:318;--h1:421;--r:-.8deg"><img src="../img/foto-01.jpg" alt="Modernist building with orange windows"></button>
+  <button class="foto f2 fita" style="--x:66;--y:462;--w1:256;--h1:338;--r:1.2deg"><img src="../img/foto-05.jpg" alt="Red oval openings in a concrete wall"></button>
+  <button class="foto f3 fita p" style="--x:754;--y:436;--w1:166;--h1:221;--r:.8deg"><img src="../img/foto-04.jpg" alt="Street with red flags" loading="lazy"></button>
+  <button class="foto f4 fita" style="--x:66;--y:886;--w1:272;--h1:340;--r:-.9deg"><img src="../img/foto-02.jpg" alt="Shopping street with the Brazilian flag" loading="lazy"></button>
+  <button class="foto f5 fita" style="--x:1000;--y:620;--w1:296;--h1:370;--r:1deg"><img src="../img/foto-09.jpg" alt="Blue tile panel on a façade" loading="lazy"></button>
+  <button class="foto f6 fita p" style="--x:752;--y:718;--w1:206;--h1:275;--r:-1.2deg"><img src="../img/foto-07.jpg" alt="Yellow corner building seen from above" loading="lazy"></button>
+  <button class="foto f7 fita p" style="--r:1deg;--x:402;--y:826;--w1:138;--h1:184"><img src="../img/foto-03.jpg" alt="Concrete towers linked by walkways" loading="lazy"></button>
+  <button class="foto f8 fita" style="--r:-.6deg;--x:402;--y:1062;--w1:344;--h1:256"><img src="../img/foto-08.jpg" alt="Yellow façade with white windows" loading="lazy"></button>
+
+  <p class="lema" style="--x:790;--y:1076;--w1:240;--h1:200">the city as plan <i>and</i> image</p>
+  <div class="des" style="--x:566;--y:818;--w1:150;--h1:200"><img src="../img/desenho.png" alt="Technical drawing of a coffee cart, with dimensions"></div>
+  <div class="cor" style="--x:1318;--y:620;--w1:15;--h1:150" aria-hidden="true"><i style="background:#ff5a1f"></i><i style="background:#c4121a"></i><i style="background:#e0a21b"></i><i style="background:#3f7fc4"></i><i style="background:#8b8a86"></i></div>
+  <div class="tec" style="--x:918;--y:330;--w1:40;--h1:60" aria-hidden="true"><svg viewBox="0 0 40 60"><path d="M-190 26C-120 -30 -50 -30 26 6M26 6l-12 -2M26 6l-7 9" style="stroke:var(--w);opacity:.7"/></svg></div>
+  <div class="tec" style="--x:324;--y:822;--w1:44;--h1:44" aria-hidden="true"><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="11"/><path d="M22 0V44M0 22H44"/></svg></div>
+  <div class="tec" style="--x:900;--y:1296;--w1:44;--h1:44" aria-hidden="true"><svg viewBox="0 0 44 44"><path d="M22 0V44M0 22H44"/></svg></div>
+
+  <nav class="links" style="--x:1066;--y:1044;--w1:230;--h1:290" aria-label="Links">
+    <a href="tfg2/">Thesis <span>→</span></a>
+    <a href="florestar/">Ateliê Florestar <span>→</span></a>
+    <a href="fotos.html">Photos <span>→</span></a>
+    <a href="https://www.instagram.com/yasmin.pires.wolff/" target="_blank" rel="noopener">Instagram <span>↗</span></a>
+    <a href="https://www.linkedin.com/in/yasmin-pwolff/" target="_blank" rel="noopener">LinkedIn <span>↗</span></a>
+    <a href="mailto:yasminwolff.yw@gmail.com">Email <span>↗</span></a>
+  </nav>
+</main>
+<dialog aria-label="Enlarged photo"><button type="button">Close</button><img alt=""></dialog>
+<script>
+const d=document.querySelector('dialog'),g=d.querySelector('img');
+document.querySelectorAll('.foto').forEach(b=>b.addEventListener('click',()=>{const i=b.querySelector('img');g.src=i.src;g.alt=i.alt;d.showModal()}));
+d.addEventListener('click',()=>d.close());
+</script>
+</body>
+</html>
