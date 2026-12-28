@@ -3,108 +3,256 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Espaço Público e Informalidade — TFG · Yasmin Pires Wolff</title>
+<title>Espaço Público e Informalidade</title>
+<meta name="claude:search" content="Trabalho final de graduação em arquitetura sobre carrinhos de ambulantes no Rio de Janeiro. Abre em um sumário clicável; cada tópico pode ser lido como site ou folheado como livro de 140 páginas. Azul de cianotipia e laranja, títulos em caixa-alta.">
 <meta name="description" content="Trabalho Final de Graduação em Arquitetura e Urbanismo (UFRJ): um estudo sobre carrinhos de ambulantes no Rio de Janeiro. Orientação: Naylor Vilas Boas.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;900&family=Crimson+Pro:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
 <style>
-:root{--ink:#0B0B0C;--paper:#FDFDFB;--orange:#FF5A1F;--blue:#1B2AA6;--gray:#9C9A94}
-*{box-sizing:border-box;margin:0;padding:0}
-html,body{height:100%}
-body{background:var(--ink);color:var(--paper);font-family:'Archivo',sans-serif;display:flex;flex-direction:column;min-height:100vh;overflow:hidden}
-nav{display:flex;justify-content:space-between;align-items:center;padding:.9rem 1.5rem;border-bottom:1px solid #26262a;flex:0 0 auto}
-.brand{font-weight:800;letter-spacing:.04em;font-size:.85rem;text-transform:uppercase;color:var(--paper);text-decoration:none}
-.brand span{color:var(--orange)}
-nav a.back{font-family:'IBM Plex Mono',monospace;font-size:.75rem;text-transform:uppercase;letter-spacing:.08em;color:var(--paper);text-decoration:none;border-bottom:1px solid var(--orange);padding-bottom:2px}
-.title{padding:.9rem 1.5rem .2rem;flex:0 0 auto}
-.title h1{font-weight:800;text-transform:uppercase;font-size:clamp(1.3rem,3.6vw,2.4rem);line-height:.95;letter-spacing:-.01em}
-.title h1 em{font-style:normal;color:var(--orange)}
-.title p{font-family:'IBM Plex Mono',monospace;font-size:.7rem;color:var(--gray);margin-top:.4rem;letter-spacing:.04em}
-.stage{flex:1 1 auto;min-height:0;display:flex;align-items:center;justify-content:center;padding:.8rem 3.5rem;position:relative}
-#book{box-shadow:0 20px 60px rgba(0,0,0,.6)}
-.arrow{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;border:1px solid #3a3a3f;background:transparent;color:var(--paper);font-size:1.2rem;cursor:pointer;z-index:5}
-.arrow:hover{background:var(--orange);border-color:var(--orange)}
-#prev{left:.6rem}#next{right:.6rem}
-.bar{flex:0 0 auto;display:flex;gap:.8rem;align-items:center;justify-content:center;padding:.6rem 1rem 1rem;font-family:'IBM Plex Mono',monospace;font-size:.75rem;flex-wrap:wrap}
-.bar button,.bar a{background:transparent;color:var(--paper);border:1px solid #3a3a3f;padding:.45rem .8rem;font:inherit;text-transform:uppercase;letter-spacing:.06em;cursor:pointer;text-decoration:none}
-.bar button:hover,.bar a:hover{border-color:var(--orange);color:var(--orange)}
-#count{color:var(--gray);min-width:7.5em;text-align:center}
-#loader{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:'IBM Plex Mono',monospace;font-size:.8rem;color:var(--gray);background:var(--ink);z-index:9}
-.hint{color:var(--gray)}
-@media (max-width:640px){.stage{padding:.5rem 1rem}.arrow{display:none}.hint{display:none}}
+:root{color-scheme:light;--blue:#005490;--orange:#D67500;--ink:#14202b;--soft:#51616f;--line:#cfdae4;--bg:#fff}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.5 Archivo,Helvetica,Arial,sans-serif}
+a{color:inherit}
+h1,h2,h3{margin:0;color:var(--blue);line-height:1.05;text-wrap:balance}
+button,.b{font:700 15px Archivo,sans-serif;min-height:44px;padding:0 16px;border:0;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
+:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-<nav>
-  <a class="brand" href="../">Yasmin Pires Wolff <span>●</span></a>
-  <a class="back" href="../">← Portfólio</a>
-</nav>
-<div class="title">
-  <h1>Espaço público <em>e informalidade</em></h1>
-  <p>TRABALHO FINAL DE GRADUAÇÃO · UM ESTUDO SOBRE CARRINHOS DE AMBULANTES · ORIENTAÇÃO: NAYLOR VILAS BOAS</p>
-</div>
-<div class="stage">
-  <div id="loader">Carregando o livro…</div>
-  <button class="arrow" id="prev" aria-label="Página anterior">←</button>
-  <div id="book"></div>
-  <button class="arrow" id="next" aria-label="Próxima página">→</button>
-</div>
-<div class="bar">
-  <button id="first">Capa</button>
-  <span id="count">1 / 100</span>
-  <button id="full">Tela cheia</button>
-  <a href="TFG-Yasmin-Pires-Wolff.pdf" download>Baixar PDF</a>
-  <span class="hint">Use as setas do teclado ou arraste a página</span>
-</div>
+
+<style>
+header{position:sticky;top:0;z-index:10;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:8px 16px;padding:8px 20px}
+header>a{font-weight:900;color:var(--blue);text-decoration:none;text-transform:uppercase;line-height:1.05;font-size:15px;padding:8px 0}
+.modo{display:flex;flex:none}
+.modo button{background:#e8eff5;color:var(--blue)}
+.modo button[aria-pressed=true]{background:var(--blue);color:#fff}
+#volta{font-size:14px;font-weight:700;text-transform:none}
+@media(max-width:480px){header{padding:6px 12px}header>a{font-size:13px}.modo button{padding:0 11px;font-size:14px}}
+</style>
+<header>
+  <a href="#sumario">Espaço público<br>e informalidade</a>
+  <a id="volta" href="../" hidden>Portfólio</a>
+  <div class="modo" role="group" aria-label="Modo de visualização">
+    <button id="mSite" aria-pressed="true">Ler como site</button>
+    <button id="mLivro" aria-pressed="false">Folhear</button>
+  </div>
+</header>
+
+<style>
+#home{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr)}
+#home figure{margin:0;background:#07415f}
+#home figure img{position:sticky;top:61px;display:block;width:100%;height:calc(100vh - 61px);object-fit:contain}
+#indice{padding:40px clamp(18px,4vw,64px) 72px}
+#indice h1{font-weight:900;font-size:clamp(34px,5vw,52px);text-transform:uppercase}
+#indice>p{color:var(--soft);margin:10px 0 28px;max-width:52ch}
+#indice ol{list-style:none;margin:0;padding:0}
+#indice li a{display:grid;grid-template-columns:4.6em minmax(0,1fr);gap:0 6px;padding:9px 0;text-decoration:none}
+#indice li a:hover span:last-child{text-decoration:underline;text-decoration-color:var(--orange);text-decoration-thickness:2px;text-underline-offset:4px}
+#indice i{font-style:normal;color:var(--soft);font-variant-numeric:tabular-nums}
+#indice small{display:block;font-size:14px;color:var(--soft)}
+#indice .l0{border-top:2px solid var(--blue);margin-top:26px}
+#indice .l0 a{font-weight:900;font-size:clamp(21px,2.6vw,27px);line-height:1.1;text-transform:uppercase;color:var(--blue);padding:14px 0 10px;grid-template-columns:2.4em minmax(0,1fr)}
+#indice .l0 i{color:var(--orange)}
+#indice .l0.sem a{grid-template-columns:1fr}
+#baixar{margin:36px 0 0}#baixar a{background:var(--blue);color:#fff}#baixar a:hover{background:var(--orange);color:#1b0f00}
+#indice .l1{font-weight:700}
+#indice .l1 i{color:var(--blue)}
+#indice .l2,#indice .l3{padding-left:18px}
+#indice .l3{padding-left:36px}
+#indice .l3 a{grid-template-columns:4.8em minmax(0,1fr)}
+#indice .chips{display:flex;flex-wrap:wrap;gap:8px;padding:6px 0 14px}
+#indice .chips a{display:inline-flex;gap:7px;align-items:center;min-height:44px;padding:0 13px;background:var(--orange);color:#1b0f00;font-weight:700;font-size:15px}
+#indice .chips a:hover{background:var(--blue);color:#fff}
+@media(max-width:860px){#home{grid-template-columns:minmax(0,1fr)}#home figure img{position:static;height:auto}#indice{padding-top:28px}}
+</style>
+<main id="home">
+  <figure><img src="pages/001.jpg" alt="Capa: Espaço Público e Informalidade, um estudo sobre carrinhos de ambulantes"></figure>
+  <nav id="indice" aria-labelledby="ht">
+    <h1 id="ht">Sumário</h1>
+    <p>Trabalho Final de Graduação de Yasmin Pires Wolff. Orientação: Naylor Vilas Boas.</p>
+    <ol id="lista"></ol>
+    <p id="baixar"><a class="b" href="TFG-Yasmin-Pires-Wolff.pdf" download>Baixar o livro em PDF</a></p>
+  </nav>
+</main>
+
+<style>
+#topo{padding:clamp(28px,5vw,60px) 20px 26px}
+#topo.cap{background:var(--blue)}
+.w{max-width:1180px;margin:auto}
+#trilha{font-size:14px;color:var(--soft);margin-bottom:14px;display:flex;flex-wrap:wrap;gap:0 8px}
+#trilha a{padding:6px 0}
+#topo h1{font-weight:900;text-transform:uppercase;font-size:clamp(28px,4vw,40px);max-width:24ch}
+#topo.cap h1{color:var(--orange);font-size:clamp(38px,7vw,72px)}
+#topo.cap #trilha,#topo.cap .nota{color:#dbe8f3}
+#topo.cap h1{color:#ff9a26}
+.nota{margin:12px 0 0;color:var(--soft);max-width:60ch}
+#filhos{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+#topo h1,#filhos a,#trilha,.txt{overflow-wrap:anywhere}#filhos a span,#filhos a{min-width:0}#filhos a{max-width:100%;background:#e8eff5;color:var(--blue);font-weight:700;min-height:44px;padding:10px 14px;text-decoration:none;display:inline-flex;gap:8px}
+#filhos a:hover{background:var(--orange);color:#1b0f00}
+#corpo{padding:16px 20px 40px}
+.par{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px 48px;align-items:start;margin:28px 0 44px}
+.par .txt{font:400 20px/1.5 "Crimson Pro",Georgia,serif;max-width:64ch}
+.txt p{margin:0 0 1em;hyphens:auto}
+.txt .l{font:700 18px/1.35 Archivo,sans-serif;color:var(--blue)}
+.txt .q{font-style:italic;font-size:24px;line-height:1.35;color:var(--blue)}
+.txt h2{font:700 19px/1.25 Archivo,sans-serif;margin:1.4em 0 .5em}
+.txt ul{padding-left:1.1em;margin:0 0 1em}.txt li{margin-bottom:.45em}
+.txt .c{font:500 14px/1.4 Archivo,sans-serif;color:var(--soft)}
+.par.larga{grid-template-columns:minmax(0,1fr)}.par.larga .txt{max-width:none}.par.larga figure{max-width:900px}
+.rol{overflow-x:auto}.rol table{border-collapse:collapse;min-width:860px;width:100%;font:500 15px/1.35 Archivo,sans-serif}
+.rol th,.rol td{text-align:left;padding:10px 14px 10px 0;border-bottom:1px solid var(--line);vertical-align:top}
+.rol tr:first-child th{color:var(--blue);border-bottom:3px solid var(--orange)}.rol tr+tr th{color:var(--blue)}.rol table{overflow-wrap:normal}.rol td:first-child{white-space:nowrap;color:#a85a00;font-weight:900}.rol .ni{color:var(--soft)}
+figure.pg{margin:0}
+figure.pg a{display:block;border:1px solid var(--line)}
+figure.pg img{display:block;width:100%;aspect-ratio:842/595;height:auto;background:#eef3f7}
+figure.pg figcaption{font-size:14px;color:var(--soft);padding-top:6px;display:flex;justify-content:space-between;gap:12px}
+figure.pg figcaption b{color:var(--ink)}
+.fotos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin:28px 0}
+.fotos.uma{grid-template-columns:minmax(0,900px)}
+@media(max-width:760px){.par,.fotos{grid-template-columns:minmax(0,1fr)}.par{margin:20px 0 32px}}
+#pe{display:grid;grid-template-columns:1fr 1fr;border-top:2px solid var(--blue)}
+#pe a{overflow-wrap:anywhere;padding:20px;text-decoration:none;font-weight:700;color:var(--blue)}
+#pe a:hover{background:#e8eff5}
+#pe a small{display:block;font-weight:500;color:var(--soft);font-size:14px}
+#pe a+a{text-align:right;border-left:1px solid var(--line)}
+</style>
+<main id="secao" hidden>
+  <div id="topo"><div class="w"><div id="trilha"></div><h1 id="titulo" tabindex="-1"></h1><p class="nota" id="nota"></p><div id="filhos"></div></div></div>
+  <div id="corpo"><div class="w" id="conteudo"></div></div>
+  <nav id="pe" aria-label="Seção anterior e próxima"></nav>
+</main>
+
+<style>
+#livro{height:calc(100vh - 61px);height:calc(100dvh - 61px);background:#062c49;color:#fff;display:flex;flex-direction:column}
+#palco{flex:1;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.folha{background:#fff}
+.folha .in{position:absolute;inset:0;background:#fff center/100% 100% no-repeat}
+.folha a{position:absolute;display:block}
+.folha a:hover{background:rgba(255,255,255,.25)}
+#barra{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;padding:10px 12px 14px}
+#barra button{background:#fff;color:var(--blue)}
+#barra button:hover{background:var(--orange);color:#1b0f00}
+#barra select{font:700 16px Archivo,sans-serif;height:44px;border:0;padding:0 10px;background:#fff;color:var(--blue);width:min(320px,100%)}
+#conta{min-width:6.5em;text-align:center;font-variant-numeric:tabular-nums}
+</style>
+<main id="livro" hidden>
+  <div id="palco"></div>
+  <div id="barra">
+    <button id="ant" aria-label="Página anterior">Anterior</button>
+    <span id="conta" aria-live="polite"></span>
+    <button id="prox" aria-label="Próxima página">Próxima</button>
+    <select id="ir" aria-label="Ir para um tópico"></select>
+  </div>
+</main>
+
+<script src="data.js"></script>
 <script src="page-flip.browser.js"></script>
 <script>
-(function(){
-  var N=100, imgs=[];
-  for(var i=0;i<N;i++) imgs.push('pages/'+String(i).padStart(3,'0')+'.jpg');
-  var stage=document.querySelector('.stage');
-  var ratio=1298/918;
-  function bookSize(){
-    var cs=getComputedStyle(stage);
-    var w=stage.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight)-4;
-    var h=stage.clientHeight-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom)-4;
-    var portrait=window.innerWidth<=640;
-    var pw=portrait?w:w/2;
-    var ph=pw/ratio;
-    if(ph>h){ph=h;pw=ph*ratio}
-    return {w:Math.floor(pw),h:Math.floor(ph)};
+{
+const $=i=>document.getElementById(i), img=n=>'pages/'+String(n).padStart(3,'0')+'.jpg';
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const lk=(h,c,x)=>{const a=el('a',c,x);a.href='#'+h;return a};
+const cart=s=>s.l===9, nivel=s=>cart(s)?2:s.l, ini=s=>s.p[0][0];
+$('volta').hidden=!location.hostname.endsWith('github.io');
+
+// ---------- sumário
+let chips;
+SECOES.forEach(s=>{
+  const a=lk(s.id);
+  if(cart(s)){
+    if(!chips){const li=el('li');chips=el('div','chips');li.append(chips);$('lista').append(li)}
+    a.append(el('span','',s.n),el('span','',s.t));chips.append(a);return;
   }
-  var s=bookSize();
-  var el=document.getElementById('book');
-  el.style.width=(window.innerWidth<=640?s.w:s.w*2)+'px';el.style.height=s.h+'px';
-  var pf=new St.PageFlip(el,{
-    width:s.w,height:s.h,size:'fixed',
-    minWidth:200,maxWidth:1400,minHeight:140,maxHeight:1000,
-    showCover:true,drawShadow:true,maxShadowOpacity:.45,
-    flippingTime:700,usePortrait:true,mobileScrollSupport:false,
-    autoSize:false,startPage:0,clickEventForward:false
-  });
-  pf.loadFromImages(imgs);
-  var count=document.getElementById('count');
-  function upd(){var p=pf.getCurrentPageIndex();count.textContent=(p+1)+' / '+N}
-  pf.on('flip',upd);
-  pf.on('init',function(){document.getElementById('loader').style.display='none';upd()});
-  setTimeout(function(){document.getElementById('loader').style.display='none'},4000);
-  document.getElementById('prev').onclick=function(){pf.flipPrev()};
-  document.getElementById('next').onclick=function(){pf.flipNext()};
-  document.getElementById('first').onclick=function(){pf.flip(0)};
-  document.addEventListener('keydown',function(e){
-    if(e.key==='ArrowRight')pf.flipNext();
-    if(e.key==='ArrowLeft')pf.flipPrev();
-  });
-  document.getElementById('full').onclick=function(){
-    try{
-      if(!document.fullscreenElement)document.documentElement.requestFullscreen();
-      else document.exitFullscreen();
-    }catch(e){}
-  };
-  var t;window.addEventListener('resize',function(){clearTimeout(t);t=setTimeout(function(){location.reload()},400)});
-})();
+  const li=el('li','l'+s.l+(s.n?'':' sem')), t=el('span','',s.t);
+  if(s.note)t.append(el('small','',s.note));
+  if(s.n||s.l)a.append(el('i','',s.n));
+  a.append(t);li.append(a);$('lista').append(li);
+});
+
+// ---------- modo site
+const pais=i=>{const r=[];let l=nivel(SECOES[i]);for(let j=i-1;j>=0&&l>0;j--)if(nivel(SECOES[j])<l){r.unshift(SECOES[j]);l=nivel(SECOES[j])}return r};
+const filhos=i=>{const r=[],l=nivel(SECOES[i]);for(let j=i+1;j<SECOES.length&&nivel(SECOES[j])>l;j++)if(nivel(SECOES[j])===l+1)r.push(SECOES[j]);return r};
+const nome=s=>(s.n?s.n+' ':'')+s.t;
+function pagina(n){
+  const f=el('figure','pg'),a=lk('p'+n),m=el('img');
+  m.src=img(n);m.loading='lazy';m.alt=(ESTACOES[n]?'Estação '+ESTACOES[n]+', ':'')+'página '+n+' do livro';
+  a.append(m);const c=el('figcaption');c.append(el('b','',ESTACOES[n]||''),el('span','','p. '+n));f.append(a,c);return f;
+}
+function texto(ps){
+  const d=el('div','txt');let ul;
+  ps.forEach(([k,t])=>{
+    if(k==='tab'){ul=null;const tb=el('table');t.forEach((r,i)=>{const tr=el('tr');r.forEach((c,j)=>{const e=el(i&&j!==1?'td':'th','',c);if(i===0)e.scope='col';else if(j===1)e.scope='row';if(c==='Não informado')e.className='ni';tr.append(e)});tb.append(tr)});const w=el('div','rol');w.tabIndex=0;w.setAttribute('role','region');w.setAttribute('aria-label','Quadro comparativo dos treze carrinhos');w.append(tb);d.append(w);return}
+    if(k==='li'){if(!ul){ul=el('ul');d.append(ul)}ul.append(el('li','',t));return}
+    ul=null;d.append(k==='s'||k==='H'?el('h2','',t):el('p',k==='p'?'':k,t));
+  });return d;
+}
+function abrir(i){
+  const s=SECOES[i];
+  $('topo').className=s.l===0?'cap':'';
+  $('titulo').textContent=nome(s);$('nota').textContent=s.note||'';$('nota').hidden=!s.note;
+  $('trilha').replaceChildren(lk('sumario','','Sumário'),...pais(i).flatMap(p=>[el('span','','/'),lk(p.id,'',nome(p))]));
+  $('filhos').replaceChildren(...filhos(i).map(f=>lk(f.id,'',nome(f))));
+  const c=$('conteudo');c.replaceChildren();let g=null;
+  const fim=()=>{if(g&&g.children.length===1)g.classList.add('uma');g=null};
+  s.p.forEach(([n,ps])=>{
+    if(ps.length){fim();const p=el('div',ps[0][0]==='tab'?'par larga':'par');p.append(texto(ps),pagina(n));c.append(p)}
+    else{if(!g){g=el('div','fotos');c.append(g)}g.append(pagina(n))}
+  });fim();
+  const pe=(j,r)=>{const o=SECOES[j],a=lk(o?o.id:'sumario');a.append(el('small','',r),o?nome(o):'Sumário');return a};
+  $('pe').replaceChildren(pe(i-1,'Anterior'),pe(i+1,'Próximo'));
+}
+
+// ---------- modo livro
+let pf=null,atual=1,larg=0;
+const Z={3:[['s01',4.6,5.8,23,22],['s02',4.6,27.6,23,24],['s03',4.6,52,23,21],['s04',4.6,73.6,23,19.5]],62:[]};
+for(let k=0;k<13;k++)Z[62].push(['carrinho-'+String(k+1).padStart(2,'0'),k<6?45.2:69.8,24.4+(k<6?k:k-6)*9.45,21.8,6.8]);
+const alvo=h=>{const s=SECOES.find(s=>s.id===h);return s?ini(s):1};
+function perto(){document.querySelectorAll('.folha .in').forEach((d,i)=>{if(Math.abs(i+1-atual)<6&&!d.style.backgroundImage)d.style.backgroundImage='url('+img(i+1)+')'})}
+function marca(){
+  $('conta').textContent=atual+' / '+TOTAL;
+  let m='';SECOES.forEach(s=>{if(ini(s)<=atual&&(!m||ini(s)>=alvo(m)))if(ini(s)!==alvo(m)||!m)m=s.id});$('ir').value=m;
+  perto();try{history.replaceState(null,'','#p'+atual)}catch(e){}
+}
+function montar(){
+  if(pf){try{pf.destroy()}catch(e){}}
+  $('palco').replaceChildren();const b=el('div');$('palco').append(b);
+  larg=innerWidth;const um=innerWidth<=760,W=$('palco').clientWidth-24,H=$('palco').clientHeight-24;
+  let w=um?W:W/2,h=w*595/842;if(h>H){h=H;w=h*842/595}
+  w=Math.floor(w);h=Math.floor(h);b.style.width=(um?w:2*w)+'px';b.style.height=h+'px';
+  const fs=[];for(let n=1;n<=TOTAL;n++){
+    const f=el('div','folha'),d=el('div','in');
+    (Z[n]||[]).forEach(([id,x,y,lw,lh])=>{const a=lk('p'+alvo(id));a.setAttribute('aria-label',nome(SECOES.find(s=>s.id===id)));a.style.cssText=`left:${x}%;top:${y}%;width:${lw}%;height:${lh}%`;d.append(a)});
+    f.append(d);b.append(f);fs.push(f)}
+  pf=new St.PageFlip(b,{width:w,height:h,size:'fixed',showCover:true,drawShadow:true,maxShadowOpacity:.4,flippingTime:matchMedia('(prefers-reduced-motion:reduce)').matches?1:650,usePortrait:um,mobileScrollSupport:false,startPage:atual-1});
+  pf.loadFromHTML(fs);
+  pf.on('flip',e=>{atual=e.data+1;marca()});
+  marca();
+}
+$('ir').append(new Option('Ir para…',''),...SECOES.map(s=>new Option('\u00a0'.repeat(nivel(s)*3)+nome(s),s.id)));
+$('ir').onchange=e=>{if(e.target.value)location.hash='p'+alvo(e.target.value)};
+$('ant').onclick=()=>pf&&pf.flipPrev();$('prox').onclick=()=>pf&&pf.flipNext();
+addEventListener('keydown',e=>{if($('livro').hidden||e.target.tagName==='SELECT')return;if(e.key==='ArrowRight')pf.flipNext();if(e.key==='ArrowLeft')pf.flipPrev()});
+let tr;addEventListener('resize',()=>{if($('livro').hidden)return;clearTimeout(tr);tr=setTimeout(()=>{if(innerWidth!==larg)montar()},250)});
+
+// ---------- troca de modo e rotas
+$('mLivro').onclick=()=>{const i=SECOES.findIndex(s=>'#'+s.id===location.hash);location.hash='p'+(i<0?1:ini(SECOES[i]))};
+$('mSite').onclick=()=>{
+  if($('livro').hidden)return;
+  const s=SECOES.find(s=>s.p.some(p=>p[0]===atual))||SECOES.find(s=>s.p.some(p=>p[0]===atual+1));
+  location.hash=atual<4||!s?'sumario':s.id;
+};
+function rota(){
+  const h=location.hash.slice(1),m=/^p(\d+)$/.exec(h),i=SECOES.findIndex(s=>s.id===h);
+  $('livro').hidden=!m;$('secao').hidden=!!m||i<0;$('home').hidden=!!m||i>=0;
+  $('mSite').setAttribute('aria-pressed',!m);$('mLivro').setAttribute('aria-pressed',!!m);
+  if(m){atual=Math.min(TOTAL,Math.max(1,+m[1]));montar()}
+  else if(i>=0)abrir(i);
+  scrollTo(0,0);
+}
+addEventListener('hashchange',rota);rota();
+}
 </script>
 </body>
 </html>
