@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Yasmin Pires Wolff: fotos, pôsteres e sobre</title>
+<title>Yasmin Pires Wolff: fotos e sobre</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;800&family=IBM+Plex+Mono:wght@400;500&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500&display=swap" rel="stylesheet">
@@ -140,29 +140,6 @@
   }
   .frame .tag .mono { color: rgba(245,243,238,0.7); }
 
-  /* ---------- PRODUCTS ---------- */
-  .products { background: var(--ink); color: var(--paper); padding: 5rem 2rem 6rem; }
-  .products-inner { max-width: 1200px; margin: 0 auto; }
-  .products-inner .section-head { padding: 0 0 2.4rem; }
-  .products-inner .section-head p { color: #ABA79D; }
-  .products-inner .section-head .mono { color: #8B877D; }
-
-  .product-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.6rem; }
-  .product-card { display: flex; flex-direction: column; gap: 0.85rem; }
-  .product-swatch { position: relative; aspect-ratio: 3/4; overflow: hidden; background: #232320; }
-  .product-swatch::after {
-    content: '';
-    position: absolute; inset: 0;
-    background-image: var(--watermark);
-    background-repeat: no-repeat;
-    background-size: 150px 20px;
-    background-position: right 0.7rem bottom 0.7rem;
-    pointer-events: none;
-  }
-  .product-card h3 { font-size: 1.05rem; font-weight: 600; }
-  .product-card p { color: #ABA79D; font-size: 0.88rem; max-width: 30ch; }
-  .product-card .price { color: var(--paper); font-weight: 500; margin-top: 0.15rem; font-size: 0.95rem; }
-
   /* ---------- ABOUT ---------- */
   .about {
     max-width: 1200px; margin: 0 auto; padding: 5rem 2rem;
@@ -222,8 +199,7 @@
     nav ul { gap: 1.1rem; }
     nav a { font-size: 0.86rem; }
     .gallery { grid-template-columns: repeat(2, 1fr); }
-    .frame::after, .product-swatch::after { background-size: 105px 14px; }
-    .product-grid { grid-template-columns: repeat(2, 1fr); gap: 1.8rem; }
+    .frame::after { background-size: 105px 14px; }
     .about { grid-template-columns: 1fr; gap: 2rem; }
     
   }
@@ -270,47 +246,12 @@
   </div>
 </section>
 
-<section id="produtos" class="products">
-  <div class="products-inner">
-    <div class="section-head">
-      <h2>Pôsteres disponíveis</h2>
-      <p>Impressão fine art em papel fosco 250g, tamanhos A3 e A2. Edições pequenas para manter a exclusividade.</p>
-    </div>
-    <div class="product-grid">
-      <div class="product-card">
-        <div class="product-swatch"><img src="img/foto-06.jpg" loading="lazy" alt="Pôster janelas em série"></div>
-        <h3>Janelas em Série</h3>
-        <p>Edição de 30, papel fosco 250g</p>
-        <span class="price">A partir de R$ 120</span>
-      </div>
-      <div class="product-card">
-        <div class="product-swatch"><img src="img/foto-05.jpg" loading="lazy" alt="Pôster vãos vermelhos"></div>
-        <h3>Vãos Vermelhos</h3>
-        <p>Edição de 30, papel fosco 250g</p>
-        <span class="price">A partir de R$ 120</span>
-      </div>
-      <div class="product-card">
-        <div class="product-swatch"><img src="img/foto-03.jpg" loading="lazy" alt="Pôster estrutura e céu"></div>
-        <h3>Estrutura e Céu</h3>
-        <p>Edição de 30, papel fosco 250g</p>
-        <span class="price">A partir de R$ 120</span>
-      </div>
-      <div class="product-card">
-        <div class="product-swatch"><img src="img/foto-09.jpg" loading="lazy" alt="Pôster painel de azulejos"></div>
-        <h3>Painel de Azulejos</h3>
-        <p>Edição de 30, papel fosco 250g</p>
-        <span class="price">A partir de R$ 120</span>
-      </div>
-    </div>
-  </div>
-</section>
-
 <section id="sobre" class="about">
   <div class="about-portrait"><img src="img/foto-08.jpg" alt="Fachada amarela com janelas brancas" loading="lazy"></div>
   <div>
     <h2>Da planta baixa para a lente</h2>
     <p>Sou arquiteta e urbanista, formada Magna Cum Laude pela FAU-UFRJ, com intercâmbio na Technical University of Munich. Fotografo as cidades onde estudo e trabalho como extensão do mesmo olhar que uso nos projetos: leitura de espaço, escala e luz.</p>
-    <p>Minha pesquisa sobre infraestrutura urbana herdada do Rio de Janeiro (bolsa FAPERJ) me aproximou de fachadas, estruturas e texturas que normalmente passam despercebidas — o mesmo repertório que hoje viro pôster. Fui contribuinte do Pavilhão Brasileiro na Bienal de Arquitetura de Veneza 2025 e representante selecionada na Bienal de Arquitetura de São Paulo 2025.</p>
+    <p>Minha pesquisa sobre infraestrutura urbana herdada do Rio de Janeiro (bolsa FAPERJ) me aproximou de fachadas, estruturas e texturas que normalmente passam despercebidas. Fui contribuinte do Pavilhão Brasileiro na Bienal de Arquitetura de Veneza 2025 e representante selecionada na Bienal de Arquitetura de São Paulo 2025.</p>
     <div class="credentials">
       <div class="row"><span>Formação</span><span>Arquitetura e Urbanismo — FAU-UFRJ, Magna Cum Laude (9.1/10)</span></div>
       <div class="row"><span>Intercâmbio</span><span>Technical University of Munich</span></div>
@@ -324,7 +265,7 @@
 <section id="contato" class="contact">
   <div class="contact-inner">
     <h2>Contato</h2>
-    <p>Para encomendar um pôster ou conversar sobre um trabalho.</p>
+    <p>Para conversar sobre um trabalho ou uma foto.</p>
     <div class="contact-links">
       <a href="https://www.instagram.com/yasmin.pires.wolff/" target="_blank" rel="noopener">Instagram ↗</a>
       <a href="https://www.linkedin.com/in/yasmin-pwolff/" target="_blank" rel="noopener">LinkedIn ↗</a>
