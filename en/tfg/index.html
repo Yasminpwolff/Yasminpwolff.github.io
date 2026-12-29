@@ -13,7 +13,7 @@
 <meta property="og:image:height" content="627">
 <meta name="author" content="Yasmin Pires Wolff">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="claude:search" content="Undergraduate architecture thesis on street vendor carts in Rio de Janeiro. Text in English; the 140-page book is in Portuguese.">
+<meta name="claude:search" content="Undergraduate architecture thesis on street vendor carts in Rio de Janeiro. Text and 140-page book in English, translated from Portuguese with the help of AI.">
 <meta name="description" content="Undergraduate thesis in Architecture and Urbanism (UFRJ): a study on street vendor carts in Rio de Janeiro. Advisor: Naylor Vilas Boas.">
 <link rel="alternate" hreflang="pt-BR" href="https://yasminpwolff.github.io/tfg/">
 <link rel="alternate" hreflang="en" href="https://yasminpwolff.github.io/en/tfg/">
@@ -81,12 +81,13 @@ header>a:first-child{margin-right:auto}
 @media(max-width:860px){#home{grid-template-columns:minmax(0,1fr)}#home figure img{position:static;height:auto}#indice{padding-top:28px}}
 </style>
 <main id="home" hidden>
-  <figure><img src="../../tfg/pages/001.jpg" alt="Book cover, in Portuguese: Public Space and Informality, a study on street vendor carts"></figure>
+  <figure><img src="../tfg/pages/001.jpg" alt="Book cover: Public Space and Informality, a study on street vendor carts"></figure>
   <nav id="indice" aria-labelledby="ht">
     <h1 id="ht">Contents</h1>
-    <p>Undergraduate thesis by Yasmin Pires Wolff. Advisor: Naylor Vilas Boas. Text translated into English; the book pages shown beside it are in the original Portuguese.</p>
+    <p>Undergraduate thesis by Yasmin Pires Wolff. Advisor: Naylor Vilas Boas. English version*.</p>
     <ol id="lista"></ol>
-    <p id="baixar"><a class="b" href="../../tfg/TFG-Yasmin-Pires-Wolff.pdf" download>Download the book (PDF, in Portuguese)</a></p>
+    <p id="baixar"><a class="b" href="../tfg/Yasmin-Pires-Wolff-thesis-English.pdf" download>Download the book in English* (PDF)</a></p>
+    <p class="ia">* Much of this translation was done with the help of AI. <a href="../../tfg/TFG-Yasmin-Pires-Wolff.pdf" download>Download the Portuguese original (PDF)</a></p>
   </nav>
 </main>
 
@@ -134,6 +135,7 @@ figure.pg figcaption b{color:var(--ink)}
 <main id="secao" hidden>
   <div id="topo"><div class="w"><div id="trilha"></div><h1 id="titulo" tabindex="-1"></h1><p class="nota" id="nota"></p><div id="filhos"></div></div></div>
   <div id="corpo"><div class="w" id="conteudo"></div></div>
+  <p class="ia w">* Much of this translation was done with the help of AI.</p>
   <nav id="pe" aria-label="Previous and next section"></nav>
 </main>
 
@@ -148,6 +150,7 @@ figure.pg figcaption b{color:var(--ink)}
 #barra button{background:#fff;color:var(--blue)}
 #barra button:hover{background:var(--orange);color:#1b0f00}
 #barra select{font:700 16px Archivo,sans-serif;height:44px;border:0;padding:0 10px;background:#fff;color:var(--blue);width:min(320px,100%)}
+.ia{font-size:14px;color:var(--soft)}#indice .ia{margin-top:18px}#secao .ia{padding:0 20px 24px}#barra .ia{order:9;width:100%;text-align:center;color:#dbe8f3}
 #conta{min-width:6.5em;text-align:center;font-variant-numeric:tabular-nums}
 </style>
 <main id="livro" hidden>
@@ -156,6 +159,7 @@ figure.pg figcaption b{color:var(--ink)}
     <button id="ant" aria-label="Previous page">Previous</button>
     <span id="conta" aria-live="polite"></span>
     <button id="prox" aria-label="Next page">Next</button>
+    <span class="ia">* Much of this translation was done with the help of AI.</span>
     <select id="ir" aria-label="Go to a topic"></select>
   </div>
 </main>
@@ -164,7 +168,7 @@ figure.pg figcaption b{color:var(--ink)}
 <script src="../../tfg/page-flip.browser.js"></script>
 <script>
 {
-const $=i=>document.getElementById(i), LER=/\/tfg2(\/|$)/.test(location.pathname), img=n=>'../../tfg/pages/'+String(n).padStart(3,'0')+'.jpg';
+const $=i=>document.getElementById(i), LER=/\/tfg2(\/|$)/.test(location.pathname), img=n=>'../tfg/pages/'+String(n).padStart(3,'0')+'.jpg';
 const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
 const lk=(h,c,x)=>{const a=el('a',c,x);a.href=(LER&&/^p\d+$/.test(h)?'../tfg/#':'#')+h;return a};
 const cart=s=>s.l===9, nivel=s=>cart(s)?2:s.l, ini=s=>s.p[0][0];
@@ -192,13 +196,13 @@ const filhos=i=>{const r=[],l=nivel(SECOES[i]);for(let j=i+1;j<SECOES.length&&ni
 const nome=s=>(s.n?s.n+' ':'')+s.t;
 function pagina(n){
   const f=el('figure','pg'),a=lk('p'+n),m=el('img');
-  m.src=img(n);m.loading='lazy';m.alt=(ESTACOES[n]?ESTACOES[n]+' station, ':'')+'page '+n+' of the book, in Portuguese';
+  m.src=img(n);m.loading='lazy';m.alt=(ESTACOES[n]?ESTACOES[n]+' station, ':'')+'page '+n+' of the book';
   a.append(m);const c=el('figcaption');c.append(el('b','',ESTACOES[n]||''),el('span','','p. '+n));f.append(a,c);return f;
 }
 function texto(ps){
   const d=el('div','txt');let ul;
   ps.forEach(([k,t])=>{
-    if(k==='tab'){ul=null;const tb=el('table');t.forEach((r,i)=>{const tr=el('tr');r.forEach((c,j)=>{const e=el(i&&j!==1?'td':'th','',c);if(i===0)e.scope='col';else if(j===1)e.scope='row';if(c==='Not specified')e.className='ni';tr.append(e)});tb.append(tr)});const w=el('div','rol');w.tabIndex=0;w.setAttribute('role','region');w.setAttribute('aria-label','Comparative chart of the thirteen carts');w.append(tb);d.append(w);return}
+    if(k==='tab'){ul=null;const tb=el('table');t.forEach((r,i)=>{const tr=el('tr');r.forEach((c,j)=>{const e=el(i&&j!==1?'td':'th','',c);if(i===0)e.scope='col';else if(j===1)e.scope='row';if(c==='Not reported')e.className='ni';tr.append(e)});tb.append(tr)});const w=el('div','rol');w.tabIndex=0;w.setAttribute('role','region');w.setAttribute('aria-label','Comparative chart of the thirteen carts');w.append(tb);d.append(w);return}
     if(k==='li'){if(!ul){ul=el('ul');d.append(ul)}ul.append(el('li','',t));return}
     ul=null;d.append(k==='s'||k==='H'?el('h2','',t):el('p',k==='p'?'':k,t));
   });return d;
